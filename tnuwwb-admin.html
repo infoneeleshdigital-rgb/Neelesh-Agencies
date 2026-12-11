@@ -212,7 +212,7 @@ const firebaseConfig = {
   appId: "1:169767704118:web:2882c9db29454ee5036a97"
 };
 /* 2. IMPORTANT: deploy tnuwwb-admin-api-r6.gs as a NEW Web app and paste that deployment's /exec URL here. Do not use a /macros/library/ URL. */
-const API_URL = "PASTE_NEW_WEB_APP_EXEC_URL_HERE";
+const API_URL = "https://script.google.com/macros/s/AKfycbxMKZth261qaJieNkafC4raBL8_KliARnYb5MV4RZ2PoK4avW6WYkRZfPZQ7LvBr-U2/exec";
 const app=initializeApp(firebaseConfig),auth=getAuth(app);
 let token="",customers=[],activities=[],page="dashboard",selectedCustomer=null;
 const $=id=>document.getElementById(id);
