@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Post Office Savings Calculator | Neelesh Agencies</title>
+<style>
+:root{
+ --ink:#271c25;--muted:#766a75;--line:rgba(255,255,255,.55);
+ --accent:#b5092b;--accent2:#f04462;--wine:#79051d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:var(--ink);
+ font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(255,45,91,.24),transparent 33%),
+  radial-gradient(ellipse at 88% 18%,rgba(174,0,48,.18),transparent 30%),
+  radial-gradient(ellipse at 52% 95%,rgba(255,116,143,.19),transparent 35%),
+  linear-gradient(135deg,#fff5f7 0%,#f9e8ed 48%,#fff 100%);
+ background-attachment:fixed;
+}
+body:before,body:after{
+ content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none;
+}
+body:before{width:300px;height:300px;top:18%;left:-150px;background:rgba(220,20,60,.10)}
+body:after{width:380px;height:380px;right:-190px;bottom:4%;background:rgba(255,85,120,.12)}
+.wrap{max-width:1000px;margin:30px auto;padding:0 15px}
+.top,.panel{
+ background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.36));
+ backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ border:1px solid rgba(255,255,255,.82);
+ box-shadow:0 18px 48px rgba(117,5,34,.10),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.top{position:relative;overflow:hidden;border-radius:27px;padding:27px 29px;margin-bottom:19px}
+.top:after{
+ content:"";position:absolute;width:240px;height:240px;right:-75px;top:-135px;border-radius:50%;
+ background:radial-gradient(circle,rgba(226,24,68,.22),rgba(226,24,68,0) 70%);
+}
+.brand{font-size:26px;font-weight:850;letter-spacing:1.2px;color:#a30b2d}
+.sub{color:var(--muted);font-size:13px}
+h1{font-size:24px;margin:15px 0 5px;color:#421a29;letter-spacing:-.4px}
+.intro{color:#766a75;margin:0}
+.home-btn{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(115deg,#85051f,#c50d3b 58%,#f04465);box-shadow:0 7px 18px rgba(172,8,49,.20),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .18s,box-shadow .18s}
+.home-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(172,8,49,.25)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.panel{position:relative;overflow:hidden;border-radius:25px;padding:24px}
+.panel:before{
+ content:"";position:absolute;pointer-events:none;right:-70px;top:-95px;width:190px;height:190px;
+ background:radial-gradient(circle,rgba(244,46,91,.12),transparent 70%);
+}
+h2{position:relative;font-size:17px;margin:0 0 17px;color:#9d102d}
+label{display:block;font-weight:750;font-size:13px;margin:14px 0 7px;color:#512b38}
+input,select{
+ width:100%;padding:14px 15px;border:1px solid rgba(176,35,67,.18);border-radius:14px;
+ background:rgba(255,255,255,.68);box-shadow:inset 0 2px 5px rgba(101,20,43,.035),0 4px 12px rgba(101,20,43,.035);
+ font-size:15px;color:#2d2027;transition:all .2s ease;
+}
+input:focus,select:focus{
+ outline:none;border-color:#e33b5c;background:rgba(255,255,255,.94);
+ box-shadow:0 0 0 4px rgba(219,24,65,.10),0 8px 20px rgba(150,12,44,.08);
+}
+.hint{font-size:12px;color:#80727c;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{
+ border:0;border-radius:14px;padding:14px 18px;font-weight:750;font-size:14px;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 24px rgba(155,9,43,.20)}
+.primary{
+ color:white;background:linear-gradient(115deg,#8f0626 0%,#c50d3b 48%,#f04465 100%);
+ box-shadow:0 9px 20px rgba(172,8,49,.22),inset 0 1px 0 rgba(255,255,255,.27);
+}
+.secondary{
+ color:#94102e;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,231,237,.75));
+ border:1px solid rgba(183,21,59,.16);box-shadow:0 5px 14px rgba(125,12,42,.06);
+}
+.buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:19px}
+.result{
+ position:relative;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,239,243,.62));
+ border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:19px;margin-top:14px;
+ box-shadow:inset 0 1px 0 #fff,0 10px 25px rgba(121,12,42,.055);
+}
+.big{
+ font-size:34px;font-weight:850;letter-spacing:-1px;margin:5px 0 14px;
+ color:#a5082c;text-shadow:0 3px 15px rgba(194,17,59,.10);
+}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.metric{
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.52));
+ border:1px solid rgba(255,255,255,.95);padding:14px;border-radius:15px;
+ box-shadow:0 5px 15px rgba(121,12,42,.045),inset 0 1px 0 #fff;
+}
+.metric small{display:block;color:#806f79;font-size:12px}
+.metric strong{font-size:17px;display:block;margin-top:5px;overflow-wrap:anywhere;color:#94102e}
+.notice{
+ font-size:12px;color:#6d5c66;background:rgba(255,255,255,.55);
+ border:1px solid rgba(255,255,255,.85);padding:15px;border-radius:15px;margin-top:15px;
+ box-shadow:inset 0 1px 0 #fff;
+}
+#quote{display:none}
+.footer{text-align:center;color:#806f79;font-size:12px;margin:21px 0 32px}
+.quote-head{
+ text-align:center;background:linear-gradient(120deg,#78051d 0%,#ad0b32 48%,#e83b5e 100%);
+ color:#fff;padding:24px 18px;border-radius:13px 13px 0 0;
+ border-bottom:5px solid #f2c2cc;margin-bottom:20px;
+}
+.quote-head h1{margin:0;font-size:24px;color:#fff;letter-spacing:1px}
+.quote-head div{color:#fff}.quote-title{font-weight:700;margin-top:6px;font-size:14px}
+.quote-table{width:100%;border-collapse:collapse;margin:13px 0 19px}
+.quote-table td,.quote-table th{border:1px solid #e6c8cf;padding:10px 11px;text-align:left;font-size:13px}
+.quote-table th{background:#a80d31;color:#fff;font-weight:750}
+.quote-table tr:nth-child(even) td{background:#fff6f8}
+#quote h3{color:#9e0b2e;border-left:4px solid #bd153d;padding:5px 0 5px 10px;margin:18px 0 8px}
+#qMaturity{font-size:17px;font-weight:850;color:#a5092d}
+.print-note{background:#fff7f8;border:1px solid #ebcbd2;border-left:4px solid #a80d31;padding:12px 14px;border-radius:7px;line-height:1.65}
+.sign{display:flex;justify-content:space-between;margin-top:48px;font-size:12px;border-top:1px solid #d7b6be;padding-top:12px}
+@media(max-width:720px){
+ .layout{grid-template-columns:1fr}.top,.panel{padding:19px}.big{font-size:28px}.wrap{margin:15px auto}
+}
+@media print{
+ @page{size:A4 portrait;margin:8mm}
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#171717!important}
+ body:before,body:after{display:none!important}
+ .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .top,.layout,.footer{display:none!important}
+ #quote{display:block!important;width:100%!important;color:#171717!important;font-size:9pt!important;line-height:1.28!important}
+ #quote .quote-head{border-radius:0!important;padding:11px 14px!important;margin:0 0 9px!important;border-bottom-width:3px!important}
+ #quote .quote-head h1{font-size:18px!important}
+ #quote .quote-head div{font-size:10px!important}
+ #quote .quote-title{font-size:10px!important;margin-top:3px!important}
+ #quote h3{font-size:11px!important;margin:7px 0 5px!important;padding:3px 0 3px 7px!important}
+ #quote .quote-table{width:100%!important;margin:6px 0 9px!important;border-collapse:collapse!important;page-break-inside:avoid!important;break-inside:avoid!important}
+ #quote .quote-table tr{page-break-inside:avoid!important;break-inside:avoid!important}
+ #quote .quote-table td,#quote .quote-table th{font-size:9pt!important;padding:5px 7px!important;line-height:1.2!important}
+ #quote #qMaturity{font-size:11pt!important}
+ #quote .print-note{font-size:7.8pt!important;line-height:1.3!important;padding:7px 9px!important;margin:7px 0 0!important;color:#333!important}
+ #quote .sign{font-size:8pt!important;margin-top:21px!important;padding-top:7px!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="brand">NEELESH AGENCIES</div>
+  <div class="sub">Post Office Savings Scheme Assistance</div>
+  <h1>Post Office Savings Calculator</h1>
+  <p class="intro">Calculate an indicative return and prepare a bilingual customer quotation. / வாடிக்கையாளர் மதிப்பீடு மற்றும் கணக்கீடு.</p>
+  <a class="home-btn" href="/" aria-label="Back to Neelesh Agencies home">← Back to Home / முகப்புக்குத் திரும்ப</a>
+ </header>
+
+ <main class="layout">
+  <section class="panel">
+   <h2>Customer Details / வாடிக்கையாளர் விவரங்கள்</h2>
+   <label for="custName">Customer Name / வாடிக்கையாளர் பெயர்</label>
+   <input id="custName" maxlength="80" placeholder="Enter customer name">
+   <label for="phone">Mobile Number / கைபேசி எண்</label>
+   <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+   <div class="hint">This information is printed on the quotation only. It is not uploaded or stored.</div>
+
+   <h2 style="margin-top:24px">Investment Details / முதலீட்டு விவரங்கள்</h2>
+   <label for="scheme">Select Scheme / திட்டத்தைத் தேர்ந்தெடுக்கவும்</label>
+   <select id="scheme">
+    <option value="RD">Recurring Deposit (RD) / தொடர் வைப்பு</option>
+    <option value="MIS">Monthly Income Scheme (MIS) / மாதாந்திர வருமானத் திட்டம்</option>
+    <option value="TD">Time Deposit (TD) / கால வைப்பு</option>
+    <option value="KVP">Kisan Vikas Patra (KVP) / கிசான் விகாஸ் பத்திரம்</option>
+    <option value="PPF">Public Provident Fund (PPF) / பொது வருங்கால வைப்பு நிதி</option>
+    <option value="NSC">National Savings Certificate (NSC) / தேசிய சேமிப்பு பத்திரம்</option>
+    <option value="SCSS">Senior Citizens Savings Scheme (SCSS) / மூத்த குடிமக்கள் சேமிப்புத் திட்டம்</option>
+    <option value="SSA">Sukanya Samriddhi Account (SSA) / சுகன்யா சம்ரித்தி கணக்கு</option>
+    <option value="SB">Post Office Savings Account (SB) / அஞ்சலக சேமிப்பு கணக்கு</option>
+   </select>
+   <div id="fields"></div>
+   <div class="buttons">
+    <button class="primary" id="calcBtn">Calculate / கணக்கிடு</button>
+    <button class="secondary" id="resetBtn" type="button">Reset / மீட்டமை</button>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Estimated Returns / மதிப்பிடப்பட்ட வருமானம்</h2>
+   <div class="result" aria-live="polite">
+    <div class="sub">Estimated maturity / மாதிரிக் கணக்கு முதிர்வுத் தொகை</div>
+    <div class="big" id="maturity">₹0</div>
+    <div class="metrics">
+     <div class="metric"><small>Investment / முதலீடு</small><strong id="invested">₹0</strong></div>
+     <div class="metric"><small>Estimated interest / மதிப்பிடப்பட்ட வட்டி</small><strong id="interest">₹0</strong></div>
+     <div class="metric"><small>Rate / வட்டி விகிதம்</small><strong id="rate">—</strong></div>
+     <div class="metric"><small>Period / காலம்</small><strong id="period">—</strong></div>
+    </div>
+    <div id="extra" class="hint" style="margin-top:12px"></div>
+   </div>
+   <div class="buttons">
+    <button class="primary" id="pdfBtn" type="button">Generate PDF Quotation / PDF உருவாக்கு</button>
+   </div>
+   <div class="notice">
+    <b>Important / முக்கிய குறிப்பு:</b> This is an indicative estimate, not an official India Post quotation or guarantee. Rates shown are for 01 Oct–31 Dec 2026 and may change. Actual interest, eligibility, tax treatment, deposit dates, rounding and maturity are governed by the applicable scheme rules and official records. PPF/SSA projections assume the entered annual deposit is made at the beginning of each financial year and the displayed rate remains unchanged for the entire projection; actual rates may change. SB interest cannot be precisely projected without daily balance history.
+    <br><br>
+    இது ஒரு தோராயமான கணக்கீடு மட்டுமே. அதிகாரப்பூர்வ அஞ்சலக கணக்கீடு அல்ல. நடைமுறையிலுள்ள விதிமுறைகள் மற்றும் வட்டி விகிதங்களே இறுதியானவை.
+   </div>
+  </section>
+ </main>
+ <div class="footer">NEELESH AGENCIES · Customer quotation tool · Not an official India Post website</div>
+
+ <section id="quote">
+  <div class="quote-head">
+   <h1>NEELESH AGENCIES</h1>
+   <div>POST OFFICE SAVINGS SCHEME QUOTATION</div>
+   <div class="quote-title">அஞ்சலக சேமிப்புத் திட்ட மதிப்பீடு</div>
+  </div>
+  <table class="quote-table">
+   <tr><th>Customer Details / வாடிக்கையாளர் விவரங்கள்</th><th>Details / விவரம்</th></tr>
+   <tr><td>Customer Name / பெயர்</td><td id="qName"></td></tr>
+   <tr><td>Mobile Number / கைபேசி எண்</td><td id="qPhone"></td></tr>
+   <tr><td>Quotation No. / மதிப்பீட்டு எண்</td><td id="qNo"></td></tr>
+   <tr><td>Date / தேதி</td><td id="qDate"></td></tr>
+  </table>
+  <h3>Investment Summary / முதலீட்டு சுருக்கம்</h3>
+  <table class="quote-table">
+   <tr><td>Scheme / திட்டம்</td><td id="qScheme"></td></tr>
+   <tr><td>Deposit / முதலீட்டுத் தொகை</td><td id="qDeposit"></td></tr>
+   <tr><td>Interest Rate / வட்டி விகிதம்</td><td id="qRate"></td></tr>
+   <tr><td>Tenure / காலம்</td><td id="qPeriod"></td></tr>
+   <tr><td>Total Investment / மொத்த முதலீடு</td><td id="qInvested"></td></tr>
+   <tr><td>Estimated Interest / மதிப்பிடப்பட்ட வட்டி</td><td id="qInterest"></td></tr>
+   <tr><th>Estimated Maturity / மதிப்பிடப்பட்ட முதிர்வுத் தொகை</th><th id="qMaturity"></th></tr>
+   <tr><td>Additional details / கூடுதல் விவரம்</td><td id="qExtra"></td></tr>
+  </table>
+  <p class="print-note"><b>Disclaimer / மறுப்பு:</b> This quotation is an illustrative estimate prepared for customer information. It is not an account statement, deposit receipt, sanction, commitment or guarantee by India Post or Neelesh Agencies. Applicable Government notifications, scheme rules, deposit dates, eligibility, tax provisions and Post Office records prevail. Variable future rates are not guaranteed. / இது வாடிக்கையாளர் தகவலுக்கான தோராயமான மதிப்பீடு மட்டுமே. அதிகாரப்பூர்வ ரசீது அல்லது உத்தரவாதம் அல்ல. அஞ்சலக விதிமுறைகள் மற்றும் அரசின் அறிவிப்புகளே இறுதியானவை.</p>
+  <div class="sign"><span>Customer Signature / வாடிக்கையாளர் கையொப்பம்</span><span>For NEELESH AGENCIES</span></div>
+ </section>
+</div>
+
+<script>
+const RATE_DATE = "01 Oct 2026 – 31 Dec 2026";
+const rates = {RD:6.7,MIS:7.4,TD1:6.9,TD2:7.0,TD3:7.1,TD5:7.5,KVP:7.5,PPF:7.1,NSC:7.7,SCSS:8.2,SSA:8.2,SB:4.0};
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Math.round(n).toLocaleString("en-IN");
+let latest = null;
+
+function field(id,label,value,help="",type="number",min="1",step="1"){
+ return `<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${value}" min="${min}" step="${step}">${help?`<div class="hint">${help}</div>`:""}`;
+}
+function renderFields(){
+ const s=$("scheme").value; let h="";
+ if(s==="RD") h=field("amount","Monthly deposit / மாதாந்திர வைப்பு (₹)",1000,"60 monthly instalments. Minimum ₹100; multiples of ₹10.","number","100","10");
+ if(s==="MIS") h=field("amount","Lump-sum deposit / ஒருமுறை வைப்பு (₹)",100000,"Single deposit. Individual account limit ₹9 lakh; joint account limit ₹15 lakh.","number","1000","100");
+ if(s==="TD") h=`<label for="term">Tenure / காலம்</label><select id="term"><option value="1">1 year / 1 ஆண்டு</option><option value="2">2 years / 2 ஆண்டுகள்</option><option value="3">3 years / 3 ஆண்டுகள்</option><option value="5">5 years / 5 ஆண்டுகள்</option></select>${field("amount","Deposit / வைப்பு (₹)",100000,"Minimum deposit generally ₹1,000.","number","1000","100")}`;
+ if(s==="KVP") h=field("amount","Investment / முதலீடு (₹)",50000,"Minimum ₹1,000; in multiples of ₹100.","number","1000","100");
+ if(s==="PPF") h=field("amount","Annual contribution / ஆண்டு வைப்பு (₹)",50000,"Projection assumes deposit at the beginning of each financial year for 15 years. Annual limit ₹1.5 lakh.","number","500","500");
+ if(s==="NSC") h=field("amount","Investment / முதலீடு (₹)",100000,"5-year certificate. Minimum ₹1,000; in multiples of ₹100.","number","1000","100");
+ if(s==="SCSS") h=field("amount","Deposit / வைப்பு (₹)",500000,"5-year term. Maximum aggregate deposit ₹30 lakh; eligibility conditions apply.","number","1000","1000");
+ if(s==="SSA") h=field("amount","Annual contribution / ஆண்டு வைப்பு (₹)",50000,"Projection assumes annual deposit at the beginning of each financial year for 15 years; maturity at 21 years. Annual limit ₹1.5 lakh.","number","250","50");
+ if(s==="SB") h=field("amount","Balance / இருப்புத் தொகை (₹)",50000,"Illustrative one-year simple-interest estimate only; actual SB interest is based on eligible daily balance.","number","500","100");
+ $("fields").innerHTML=h; latest=null; resetResults();
+}
+function resetResults(){
+ $("maturity").textContent="₹0";$("invested").textContent="₹0";$("interest").textContent="₹0";
+ $("rate").textContent="—";$("period").textContent="—";$("extra").textContent="";
+}
+function calculate(){
+ const s=$("scheme").value, P=Number($("amount")?.value||0);
+ if(!Number.isFinite(P)||P<=0){alert("Enter a valid investment amount / சரியான தொகையை உள்ளிடவும்.");return null;}
+ let rate, invested, maturity, period, extra="", depositText=money(P), key=s;
+ if(s==="RD"){
+  if(P<100||P%10!==0){alert("RD deposit must be at least ₹100 and in multiples of ₹10.");return null;}
+  rate=rates.RD; const q=rate/400;
+  maturity=P*(Math.pow(1+q,20)-1)/(1-Math.pow(1+q,-1/3));
+  invested=P*60;period="5 years / 60 months";depositText=money(P)+" monthly";
+  extra="Estimated maturity based on 6.7% p.a. quarterly compounding. Actual RD account calculation and rounding may differ.";
+ } else if(s==="MIS"){
+  rate=rates.MIS; invested=P; maturity=P; period="5 years";
+  const monthly=P*rate/1200; extra="Estimated monthly income: "+money(monthly)+". Estimated total interest over 5 years: "+money(monthly*60)+". Principal is repaid at maturity. Monthly interest is not added to principal.";
+ } else if(s==="TD"){
+  const t=Number($("term").value); key="TD"+t;rate=rates[key]; invested=P;period=t+" year"+(t>1?"s":"");
+  const annual=P*(Math.pow(1+rate/400,4)-1);
+  maturity=P+annual*t;
+  extra="Indicative annual interest payout: "+money(annual)+". TD interest is payable annually; unwithdrawn interest does not earn further interest. Principal shown as repayable at maturity.";
+  depositText=money(P)+" lump sum";
+ } else if(s==="KVP"){
+  rate=rates.KVP;invested=P;period="115 months / 9 years 7 months";maturity=P*2;
+  extra="KVP doubling period is 115 months for certificates issued in this rate period. Minimum and denomination rules apply.";
+ } else if(s==="PPF"){
+  rate=rates.PPF;if(P<500||P>150000){alert("PPF annual contribution must be ₹500 to ₹1,50,000.");return null;}
+  invested=P*15;period="15 years";let bal=0;
+  for(let y=0;y<15;y++) bal=(bal+P)*(1+rate/100);
+  maturity=bal;extra="Assumes 15 equal annual contributions at the beginning of each financial year and an unchanged 7.1% rate. Actual PPF rate may change quarterly; extension and withdrawal rules are not modelled.";
+  depositText=money(P)+" per year";
+ } else if(s==="NSC"){
+  rate=rates.NSC;invested=P;period="5 years";maturity=P*Math.pow(1+rate/100,5);
+  extra="5-year NSC illustrative maturity using annual compounding at 7.7%. Tax treatment depends on applicable law and customer circumstances.";
+ } else if(s==="SCSS"){
+  rate=rates.SCSS;if(P>3000000){alert("SCSS maximum aggregate deposit is ₹30 lakh.");return null;}
+  invested=P;period="5 years";const qInterest=P*rate/400;maturity=P;
+  extra="Estimated quarterly interest: "+money(qInterest)+". Approximate annual interest: "+money(qInterest*4)+". Estimated total interest over 5 years: "+money(qInterest*20)+". Principal is repaid at maturity; eligibility and deposit limits apply.";
+ } else if(s==="SSA"){
+  rate=rates.SSA;if(P<250||P>150000){alert("SSA annual deposit must be ₹250 to ₹1,50,000.");return null;}
+  invested=P*15;period="21 years from account opening";let bal=0;
+  for(let y=0;y<21;y++){if(y<15)bal+=P;bal*=1+rate/100;}
+  maturity=bal;extra="Assumes annual contributions at the beginning of each of the first 15 financial years, no deposits thereafter, and an unchanged 8.2% rate through year 21. Actual rates may change; eligibility rules apply.";
+  depositText=money(P)+" per year";
+ } else {
+  rate=rates.SB;invested=P;period="1 year (illustrative)";maturity=P*(1+rate/100);
+  extra="Illustrative simple-interest estimate only. Actual Post Office Savings Account interest is calculated on eligible daily minimum balances; this estimate is not an exact account interest calculation.";
+ }
+ let interest=Math.max(0,maturity-invested);
+ if(s==="MIS") interest=P*rate/100*5;
+ if(s==="SCSS") interest=P*rate/100*5;
+ latest={s,key,P,rate,invested,maturity,interest,period,extra,depositText};
+ $("maturity").textContent=money(maturity);$("invested").textContent=money(invested);
+ $("interest").textContent=money(interest);$("rate").textContent=rate.toFixed(1)+"% p.a.";
+ $("period").textContent=period;$("extra").textContent=extra;
+ return latest;
+}
+function schemeName(s){
+ return ({RD:"Recurring Deposit (RD) / தொடர் வைப்பு",MIS:"Monthly Income Scheme (MIS) / மாதாந்திர வருமானத் திட்டம்",TD:"Time Deposit (TD) / கால வைப்பு",KVP:"Kisan Vikas Patra (KVP) / கிசான் விகாஸ் பத்திரம்",PPF:"Public Provident Fund (PPF) / பொது வருங்கால வைப்பு நிதி",NSC:"National Savings Certificate (NSC) / தேசிய சேமிப்பு பத்திரம்",SCSS:"Senior Citizens Savings Scheme (SCSS) / மூத்த குடிமக்கள் சேமிப்புத் திட்டம்",SSA:"Sukanya Samriddhi Account (SSA) / சுகன்யா சம்ரித்தி கணக்கு",SB:"Post Office Savings Account (SB) / அஞ்சலக சேமிப்பு கணக்கு"})[s];
+}
+function makePDF(){
+ const c= $("custName").value.trim(), ph=$("phone").value.trim();
+ if(!c){alert("Enter customer name / வாடிக்கையாளர் பெயரை உள்ளிடவும்.");return;}
+ if(!/^[6-9]\d{9}$/.test(ph)){alert("Enter a valid 10-digit Indian mobile number / சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்.");return;}
+ const r=latest||calculate();if(!r)return;
+ const now=new Date(), pad=n=>String(n).padStart(2,"0");
+ $("qName").textContent=c;$("qPhone").textContent=ph;
+ $("qNo").textContent="NA-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
+ $("qDate").textContent=now.toLocaleDateString("en-IN");
+ $("qScheme").textContent=schemeName(r.s)+(r.s==="TD"?" ("+$("term").value+" year)":"");
+ $("qDeposit").textContent=r.depositText;$("qRate").textContent=r.rate.toFixed(1)+"% p.a. (rate reference: "+RATE_DATE+")";
+ $("qPeriod").textContent=r.period;$("qInvested").textContent=money(r.invested);
+ $("qInterest").textContent=money(r.interest);$("qMaturity").textContent=money(r.maturity);
+ $("qExtra").textContent=r.extra;
+ window.print();
+}
+$("scheme").addEventListener("change",renderFields);
+$("calcBtn").addEventListener("click",calculate);
+$("pdfBtn").addEventListener("click",makePDF);
+$("resetBtn").addEventListener("click",()=>{
+ $("custName").value="";$("phone").value="";$("scheme").value="RD";renderFields();
+});
+renderFields();
+</script>
+</body>
+</html>

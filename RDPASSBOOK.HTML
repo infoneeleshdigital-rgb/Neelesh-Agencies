@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#991b1b">
+  <title>Passbook | Neelesh Agencies</title>
+  <style>
+    :root {
+      --red: #991b1b;
+      --red-dark: #7f1d1d;
+      --gold: #d6a84f;
+      --ink: #242424;
+      --muted: #737373;
+      --line: #f0e5e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(153,27,27,.07), transparent 28%),
+        radial-gradient(circle at 90% 85%, rgba(214,168,79,.12), transparent 25%),
+        #fafafa;
+    }
+    .page { width: min(100%, 540px); text-align: center; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 34px 36px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(153,27,27,.10);
+      border-radius: 26px;
+      box-shadow: 0 18px 55px rgba(40,20,20,.09);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red-dark), var(--gold), var(--red));
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      border-radius: 9px;
+      color: white; background: var(--red);
+      font-size: 15px;
+    }
+    .icon-wrap {
+      width: 104px; height: 104px;
+      margin: 34px auto 22px;
+      display: grid; place-items: center;
+      border-radius: 28px;
+      color: var(--red);
+      background: #fff5f5;
+      border: 1px solid #f4dddd;
+    }
+    .icon-wrap svg { width: 54px; height: 54px; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #fff8e9;
+      color: #8a5a12;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #d69b35;
+      box-shadow: 0 0 0 4px rgba(214,155,53,.13);
+    }
+    h1 { margin: 17px 0 12px; font-size: clamp(27px, 6vw, 36px); line-height: 1.15; }
+    h1 span { color: var(--red); }
+    .description {
+      max-width: 390px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .rule { height: 1px; background: var(--line); margin: 28px 0 22px; }
+    .note { color: #555; font-size: 13px; line-height: 1.6; }
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+      padding: 12px 21px;
+      border-radius: 12px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 7px 18px rgba(153,27,27,.18);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .contact:hover { transform: translateY(-2px); background: var(--red-dark); box-shadow: 0 10px 22px rgba(153,27,27,.24); }
+    footer { margin-top: 20px; color: #999; font-size: 11px; letter-spacing: .3px; }
+    @media (max-width: 480px) {
+      body { padding: 15px; }
+      .card { padding: 36px 22px 30px; border-radius: 22px; }
+      .icon-wrap { margin-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <div class="brand"><span class="brand-mark">N</span> Neelesh Agencies</div>
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 9.5h25l10 10V54a3.5 3.5 0 0 1-3.5 3.5h-28A3.5 3.5 0 0 1 15 54V9.5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M40 10v10h10M23 29h19M23 37h19M23 45h12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M10 17v37a5 5 0 0 0 5 5h29" stroke="#D6A84F" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="status"><span class="dot"></span> Under Construction</div>
+      <h1 id="page-title">Passbook <span>Portal</span></h1>
+      <p class="description">
+        We are working on your online passbook service. The portal is being prepared
+        to make account information easier to access.
+      </p>
+      <div class="rule"></div>
+      <p class="note">This page will be available soon. Thank you for your patience.</p>
+      <a class="contact" href="https://www.neeleshagencies.in/">Back to Home</a>
+    </section>
+    <footer>© <span id="year"></span> Neelesh Agencies. All rights reserved.</footer>
+  </main>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Neelesh Agencies | Posts</title>
+<style>
+:root{--orange:#e87900;--orange-dark:#c96800;--brand:#941b2b;--ink:#202124;--muted:#70757a;--line:#dadce0;--bg:#f8f9fa;--white:#fff;--blue:#1a73e8;--green:#137333;--green-bg:#e6f4ea;--amber:#9a6700;--amber-bg:#fff4d6;--red:#b3261e;--shadow:0 2px 7px #3c40431f}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Roboto,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f7f8fa}.login-card{width:min(420px,100%);padding:32px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}.blogger-mark{width:43px;height:43px;border-radius:12px;background:#f57c00;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}.login-brand strong{font-size:17px}.login-brand small{display:block;color:var(--muted);margin-top:3px}.login-card h1{font-size:24px;margin:0 0 8px;font-weight:500}.login-card p{color:var(--muted);line-height:1.5;margin:0 0 22px}.field{margin-bottom:16px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#4b5055}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.btn{border:0;border-radius:6px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-orange{background:#f57c00;color:#fff}.btn-orange:hover{background:#df7000}.btn-light{background:#f1f3f4;color:#3c4043}.btn-outline{background:#fff;border:1px solid var(--line);color:#4b5055}.btn-blue{background:var(--blue);color:#fff}.btn-danger{background:#fce8e6;color:var(--red)}#loginButton{width:100%;padding:12px}#loginMessage{color:var(--red);font-size:12px;margin-top:12px;line-height:1.5}
+.topbar{height:64px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#fff;position:sticky;top:0;z-index:20}.top-left,.top-right{display:flex;align-items:center;gap:16px}.hamburger{border:0;background:transparent;font-size:22px;color:#5f6368}.brand{display:flex;align-items:center;gap:10px}.brand .blogger-mark{width:36px;height:36px;border-radius:10px;font-size:20px}.brand strong{font-size:16px;font-weight:500}.brand small{color:var(--muted);margin-left:7px}.top-search{width:min(43vw,500px);border:0;background:#f1f3f4;border-radius:25px;padding:12px 18px}.top-link{color:#5f6368;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#fbe9e7;color:var(--brand);display:grid;place-items:center;font-weight:700}
+.layout{display:flex;min-height:calc(100vh - 64px)}.sidebar{width:260px;flex:0 0 260px;border-right:1px solid #e8eaed;padding:22px 15px;background:#fff;transition:width .2s,flex-basis .2s}.new-post{width:142px;border-radius:25px;background:#fff;color:#e87900;border:1px solid #e8eaed;box-shadow:var(--shadow);padding:12px 16px;margin:0 0 25px}.new-post span{font-size:19px;vertical-align:-1px}.nav-item{width:100%;display:flex;align-items:center;gap:15px;border:0;background:transparent;padding:12px 15px;border-radius:0 25px 25px 0;text-align:left;color:#454a4f;font-size:14px;margin:3px 0}.nav-item .ico{font-size:18px;width:20px;text-align:center;color:#607d83}.nav-item.active{background:#fce8e6;color:#b45309;font-weight:700}.nav-item.active .ico{color:#e87900}.nav-count{margin-left:auto;color:#858b90;font-size:11px}.nav-heading{font-size:10px;letter-spacing:1px;font-weight:700;color:#92979c;padding:13px 14px 5px;text-transform:uppercase}
+.main{min-width:0;flex:1;background:#fff;padding:30px clamp(18px,3vw,45px) 60px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.page-head h1{font-size:23px;font-weight:400;margin:0 0 6px}.page-head p{color:var(--muted);font-size:12px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px;margin-bottom:20px}.stat{border:1px solid #e8eaed;border-radius:9px;padding:13px 15px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:5px;font-weight:500}
+.list-card{border:1px solid #e8eaed;border-radius:9px;overflow:hidden}.list-toolbar{padding:13px 16px;border-bottom:1px solid #e8eaed;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:0;background:transparent;padding:8px 12px;border-radius:5px;color:#5f6368;font-size:12px}.tab.active{background:#fce8e6;color:#a44700;font-weight:700}.list-search{max-width:260px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;padding:12px 15px;font-size:10px;color:#777f85;background:#fafafa;border-bottom:1px solid #e8eaed}td{padding:13px 15px;border-bottom:1px solid #eef0f2;font-size:12px}tr:last-child td{border-bottom:0}.post-name{font-weight:600;max-width:330px;overflow-wrap:anywhere}.post-sub{color:#8a9095;font-size:10px;margin-top:4px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}.pill.published{background:var(--green-bg);color:var(--green)}.pill.draft{background:var(--amber-bg);color:var(--amber)}.actions{display:flex;gap:5px}.mini{border:1px solid #dadce0;background:#fff;border-radius:5px;padding:6px 9px;font-size:11px;color:#4c5358}.mini:hover{background:#f6f7f8}.mini.delete{color:var(--red)}.empty{text-align:center;padding:55px 15px;color:#858b90;line-height:1.7}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.back{border:0;background:transparent;color:#5f6368;font-weight:600;padding:8px 0}.editor-actions{display:flex;gap:8px;align-items:center}.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.compose{border:1px solid #e8eaed;border-radius:8px;padding:22px;background:#fff;min-width:0}.title-input{font-size:25px;border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:8px 0 14px;margin-bottom:15px;font-weight:400}.title-input:focus{box-shadow:none;border-color:#f57c00}.toolbar{display:flex;align-items:center;gap:3px;flex-wrap:wrap;border-bottom:1px solid #e8eaed;padding:0 0 12px;margin-bottom:14px}.tool{height:32px;min-width:32px;border:0;background:#fff;border-radius:4px;color:#52585d;font-size:14px}.tool:hover,.tool.active{background:#f1f3f4}.tool-sep{height:22px;border-left:1px solid #e2e5e8;margin:0 5px}.editor-note{font-size:10px;color:#858b90;margin-left:auto}.text-label{font-size:11px;font-weight:700;color:#70757a;text-transform:uppercase;letter-spacing:.5px;display:block;margin:14px 0 7px}.summary-input{min-height:82px}.content-input{min-height:390px;line-height:1.7}.side-card{border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:12px;background:#fff}.side-card h3{font-size:13px;margin:0 0 15px;font-weight:600}.side-card label{font-size:11px;font-weight:700;display:block;margin:0 0 6px;color:#5f6368}.side-card .field{margin-bottom:14px}.side-card input,.side-card select{font-size:12px;padding:9px}.image-drop{border:1px dashed #c7ccd1;border-radius:8px;padding:17px 10px;text-align:center;background:#fafbfc;cursor:pointer}.image-drop:hover{border-color:#e87900;background:#fffaf4}.image-drop .image-icon{font-size:26px;color:#e87900}.image-drop strong{display:block;font-size:12px;margin:6px 0 3px}.image-drop small{font-size:10px;color:#858b90}.image-preview{display:none;margin-top:10px;border:1px solid #e8eaed;border-radius:7px;padding:7px}.image-preview img{width:100%;max-height:180px;object-fit:contain;display:block}.image-preview-actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}.image-preview-actions small{font-size:10px;color:#70757a;overflow-wrap:anywhere}.progress-wrap{display:none;margin-top:10px}.progress-track{height:6px;border-radius:8px;background:#eceff1;overflow:hidden}.progress-bar{height:100%;width:0;background:#e87900;transition:width .15s}.progress-text{font-size:10px;color:#70757a;margin-top:5px}.helper{font-size:10px;color:#858b90;line-height:1.5;margin-top:7px}.bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}.bottom-actions .right{display:flex;gap:8px}.status-select{margin-bottom:10px}.status-select select{font-size:12px}
+#toast{display:none;position:fixed;bottom:20px;right:20px;background:#30343a;color:#fff;padding:13px 17px;border-radius:8px;z-index:50;box-shadow:var(--shadow);max-width:min(420px,calc(100% - 40px));font-size:12px}#toast.error{background:#b3261e}
+@media(max-width:900px){.editor-grid{grid-template-columns:1fr}.settings-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.side-card{margin:0}}
+@media(max-width:650px){.topbar{padding:0 11px}.top-search{display:none}.brand small{display:none}.top-left,.top-right{gap:8px}.top-link{display:none}.sidebar{width:61px;flex-basis:61px;padding:14px 6px}.new-post{width:46px;height:46px;padding:0;border-radius:50%;font-size:0}.new-post span{font-size:23px}.nav-heading,.nav-item .nav-text,.nav-count{display:none}.nav-item{justify-content:center;padding:12px 0;border-radius:50%}.nav-item .ico{font-size:19px}.main{padding:22px 11px 40px}.page-head{align-items:flex-start}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.list-toolbar{align-items:stretch}.list-search{max-width:none}.tabs{width:100%}.tab{padding:7px 9px}.compose{padding:15px}.title-input{font-size:21px}.content-input{min-height:300px}.settings-column{grid-template-columns:1fr}.editor-head{align-items:flex-start}.editor-actions .btn{padding:9px 10px;font-size:11px}}
+
+/* Neelesh Agencies: refined custom publishing dashboard */
+:root{
+ --orange:#9b1c31;--orange-dark:#761326;--brand:#8f1b2d;--ink:#25232b;
+ --muted:#747582;--line:#e9e5ea;--bg:#f6f4f7;--white:#fff;
+ --blue:#8f1b2d;--green:#137b55;--green-bg:#e6f6ef;
+ --amber:#93651a;--amber-bg:#fff5df;--red:#b3263b;
+ --shadow:0 12px 34px rgba(45,24,39,.07);
+}
+body{background:#f7f5f7;color:var(--ink);font-family:Inter,"DM Sans",Arial,sans-serif}
+#loginScreen{background:radial-gradient(circle at 15% 10%,#f7e8eb,transparent 35%),radial-gradient(circle at 90% 85%,#f5edda,transparent 30%),#f7f5f7}
+.login-card{border:1px solid #fff;border-radius:24px;box-shadow:0 22px 65px rgba(63,25,42,.12);padding:34px}
+.blogger-mark{background:linear-gradient(145deg,#a6223a,#6d1023);border-radius:14px;box-shadow:0 8px 18px #8f1b2d2b}
+.login-card h1{font-weight:800;letter-spacing:-.7px}
+.login-card p{font-size:13px}
+input,select,textarea{border-radius:11px;border-color:#e4dfe6;padding:12px 13px}
+input:focus,select:focus,textarea:focus{border-color:#b35b6c;box-shadow:0 0 0 3px #9b1c3115}
+.btn{border-radius:10px;padding:10px 15px;transition:.18s}
+.btn-orange{background:linear-gradient(135deg,#9b1c31,#c23a51);box-shadow:0 7px 17px #9b1c3125}
+.btn-orange:hover{background:linear-gradient(135deg,#7d1427,#a9273e);transform:translateY(-1px)}
+.btn-light{border:1px solid #e8e2e8;background:#fff}
+.btn-outline{border-radius:10px}
+.topbar{height:70px;padding:0 clamp(14px,3vw,34px);background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid #eee8ed}
+.brand .blogger-mark{background:linear-gradient(145deg,#a6223a,#6d1023)}
+.brand strong{font-weight:800;color:#641426;letter-spacing:.1px}
+.brand small{font-size:10px;color:#a1848c}
+.hamburger{border-radius:10px;padding:7px 10px}
+.top-search{border-radius:999px;background:#f7f3f6;border:1px solid transparent}
+.top-search:focus{background:#fff;border-color:#d8b5bd}
+.top-link{border-radius:999px;color:#8b1b30;border-color:#ead9de;font-weight:700}
+.avatar{background:#f8e9ed;color:#8e1b30;border:1px solid #f0d8df}
+.layout{min-height:calc(100vh - 70px)}
+.sidebar{width:238px;flex-basis:238px;background:#fff;border-right:1px solid #eee8ed;padding:24px 13px}
+.new-post{width:100%;border-radius:12px;background:linear-gradient(135deg,#9b1c31,#bd354d);color:#fff;border:0;box-shadow:0 9px 20px #9b1c3126;font-weight:800;padding:13px 16px;text-align:center}
+.new-post:hover{transform:translateY(-1px)}
+.nav-heading{padding:20px 13px 7px;color:#a09aa3;font-size:9px}
+.nav-item{border-radius:11px;margin:3px 0;padding:12px 13px;color:#56515c;gap:12px}
+.nav-item.active{background:linear-gradient(90deg,#f9e9ed,#fff5f6);color:#8e1b30}
+.nav-item.active .ico{color:#a4233b}
+.nav-item .ico{color:#8a8791}
+.main{background:transparent;padding:30px clamp(18px,3vw,46px) 60px}
+.page-head{margin-bottom:22px}
+.page-head h1{font-size:26px;font-weight:800;letter-spacing:-.8px;color:#302731}
+.page-head p{font-size:12px;color:#817985}
+.stats{gap:14px;margin-bottom:22px}
+.stat{position:relative;overflow:hidden;border:1px solid #fff;border-radius:17px;padding:17px 18px;background:rgba(255,255,255,.86);box-shadow:0 8px 25px #3b23300a}
+.stat:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-24px;top:-28px;background:#f7e8ec}
+.stat:nth-child(2):after{background:#e5f5ed}.stat:nth-child(3):after{background:#fff1d8}
+.stat span{font-size:11px;font-weight:700;color:#7d7580}
+.stat strong{font-size:27px;font-weight:800;color:#3b303a;margin-top:8px}
+.list-card{border:1px solid #fff;border-radius:17px;background:#fff;box-shadow:var(--shadow)}
+.list-toolbar{padding:15px 18px;border-bottom:1px solid #f0edf1}
+.tab{border-radius:999px;padding:9px 14px}
+.tab.active{background:#f8e8ec;color:#8e1b30}
+.list-search{border-radius:999px}
+table{min-width:640px}
+th{background:#fbf9fb;color:#8b8490;font-size:10px;letter-spacing:.5px;padding:14px 16px}
+td{padding:15px 16px;border-bottom-color:#f1edf1}
+.post-name{font-size:13px;color:#302731}
+.post-sub{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{padding:6px 10px;border-radius:999px}
+.pill.published{background:#e5f6ed;color:#18764f}
+.pill.draft{background:#fff2dc;color:#916019}
+.mini{border-radius:8px;padding:7px 10px;border-color:#e9e3e9}
+.mini:hover{background:#f8f2f5}
+.mini.delete{color:#b3263b}
+.editor-head{margin-bottom:18px}
+.back{color:#8c1b30;font-weight:800}
+.editor-grid{grid-template-columns:minmax(0,1fr) 285px;gap:18px}
+.compose{border:1px solid #fff;border-radius:17px;padding:25px;background:rgba(255,255,255,.94);box-shadow:var(--shadow)}
+.title-input{font-size:29px;font-weight:800;letter-spacing:-.8px;border-bottom:1px solid #eee7ed;margin-bottom:18px}
+.title-input:focus{border-color:#b35b6c}
+.toolbar{position:sticky;top:70px;z-index:5;gap:5px;padding:9px;margin:0 0 16px;border:1px solid #eee8ed;border-radius:13px;background:rgba(250,248,250,.96);backdrop-filter:blur(12px)}
+.tool{height:34px;min-width:35px;border-radius:8px;font-weight:700}
+.tool:hover,.tool.active{background:#f4e3e8;color:#8d1b30}
+.tool-sep{border-color:#e4dce3}
+.editor-note{font-size:10px;color:#968c96}
+.text-label{font-size:10px;color:#817783;letter-spacing:.8px}
+.summary-input{min-height:88px;border-radius:12px;background:#fdfcfd}
+.content-input{min-height:420px;border:1px solid #e9e3e9;border-radius:12px;padding:17px;background:#fff;font-size:14px;line-height:1.85}
+.content-input:focus{outline:0;border-color:#b35b6c;box-shadow:0 0 0 3px #9b1c3110}
+.settings-column{gap:13px}
+.side-card{border:1px solid #fff;border-radius:16px;padding:17px;background:rgba(255,255,255,.94);box-shadow:0 8px 23px #3b233008}
+.side-card h3{font-size:13px;font-weight:800;color:#3d303a;margin-bottom:16px}
+.side-card label{color:#746a75}
+.image-drop{border:1px dashed #d8c5cd;border-radius:13px;background:#fcf8fa;padding:20px 12px}
+.image-drop:hover{border-color:#a92a42;background:#fff8fa}
+.image-drop .image-icon{color:#9b1c31}
+.image-preview{border-radius:12px;border-color:#eee7ed}
+.progress-bar{background:linear-gradient(90deg,#8f1b2d,#d7a943)}
+.bottom-actions{padding-top:14px;border-top:1px solid #f0ebef}
+#toast{border-radius:12px;box-shadow:0 12px 32px #23121d26}
+.empty{color:#8d8490}
+@media(max-width:900px){.editor-grid{grid-template-columns:1fr}.settings-column{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sidebar{width:62px;flex-basis:62px}.main{padding:20px 12px 40px}.page-head h1{font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:21px}.compose{padding:15px}.title-input{font-size:22px}.toolbar{top:60px}.content-input{min-height:310px}.settings-column{grid-template-columns:1fr}}
+
+
+.daily-kural-admin{margin:0 0 22px;padding:19px 21px;border:1px solid #fff;border-radius:17px;background:linear-gradient(120deg,rgba(255,255,255,.97),rgba(255,249,239,.93));box-shadow:0 8px 25px rgba(45,24,39,.055)}
+.daily-kural-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
+.daily-kural-kicker{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#a17b39}
+.daily-kural-head h2{font-size:16px;margin:4px 0;color:#3b303a}
+.daily-kural-head p{font-size:11px;color:#817985;margin:0}
+.daily-kural-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#f4e8d2;color:#8a6730;font-family:serif;font-size:19px;font-weight:800}
+.daily-kural-fields{display:grid;grid-template-columns:120px 1fr 1fr;gap:12px;align-items:start}
+.daily-kural-fields .field{margin:0}
+.daily-kural-fields textarea{min-height:67px;resize:vertical}
+.daily-kural-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.daily-kural-footer span{font-size:10px;color:#827a84}
+.announcement-hint{margin:-8px 0 17px;padding:10px 12px;border-radius:10px;background:#fff5df;color:#805c20;font-size:11px}
+#title{width:100%}
+#title:focus{outline:0}
+@media(max-width:850px){.daily-kural-fields{grid-template-columns:1fr 1fr}.daily-kural-fields .field:first-child{grid-column:1/-1}}
+@media(max-width:560px){.daily-kural-fields{grid-template-columns:1fr}.daily-kural-fields .field:first-child{grid-column:auto}.daily-kural-footer{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="login-brand"><div class="blogger-mark">N</div><div><strong>Neelesh Agencies</strong><small>Publisher administration</small></div></div>
+  <h1>Sign in</h1><p>Manage announcements, events and blog posts for your website.</p>
+  <form id="loginForm">
+   <div class="field"><label for="email">Admin email</label><input id="email" type="email" value="office.neeleshagencies@gmail.com" autocomplete="username" required></div>
+   <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required></div>
+   <button class="btn btn-orange" id="loginButton" type="submit">Sign in</button><div id="loginMessage"></div>
+  </form>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <header class="topbar">
+  <div class="top-left"><button class="hamburger" id="menuToggle" aria-label="Toggle menu">☰</button><div class="brand"><div class="blogger-mark">N</div><div><strong>Neelesh Agencies</strong><small>Publisher</small></div></div></div>
+  <div class="top-right"><input class="top-search" id="topSearch" placeholder="Search posts"><a class="top-link" href="/updates.html" target="_blank" rel="noopener">View website ↗</a><div class="avatar">N</div><button class="btn btn-light" id="logoutButton">Sign out</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar" id="sidebar">
+   <button class="btn new-post" id="newPostButton"><span>＋</span> NEW POST</button>
+   <div class="nav-heading">Publishing</div>
+   <button class="nav-item active" data-view="all"><span class="ico">▣</span><span class="nav-text">Posts</span><span class="nav-count" id="countAll">0</span></button>
+   <button class="nav-item" data-view="published"><span class="ico">✓</span><span class="nav-text">Published</span><span class="nav-count" id="countPublished">0</span></button>
+   <button class="nav-item" data-view="draft"><span class="ico">▤</span><span class="nav-text">Drafts</span><span class="nav-count" id="countDraft">0</span></button>
+   <div class="nav-heading">Post categories</div>
+   <button class="nav-item" data-view="announcement"><span class="ico">◈</span><span class="nav-text">Announcements</span></button>
+   <button class="nav-item" data-view="service"><span class="ico">✦</span><span class="nav-text">Services</span></button>
+   <button class="nav-item" data-view="event"><span class="ico">▦</span><span class="nav-text">Events</span></button>
+   <button class="nav-item" data-view="blog"><span class="ico">▧</span><span class="nav-text">Blogs</span></button>
+  </aside>
+  <main class="main">
+   <section id="listView">
+    <div class="page-head"><div><h1 id="listTitle">Posts</h1><p id="listSub">Manage your website announcements, events and articles.</p></div><button class="btn btn-orange" id="topNewButton">＋ NEW POST</button></div>
+    <section class="daily-kural-admin">
+     <div class="daily-kural-head">
+      <div><span class="daily-kural-kicker">DAILY CONTENT</span><h2>திருக்குறள் · Daily Thirukkural</h2><p>Edit the couplet and its meaning shown on your customer page.</p></div>
+      <span class="daily-kural-icon">கு</span>
+     </div>
+     <div class="daily-kural-fields">
+      <div class="field"><label for="adminKuralNumber">Kural number</label><input id="adminKuralNumber" type="text" maxlength="20" placeholder="e.g. குறள் 1"></div>
+      <div class="field"><label for="adminKuralText">திருக்குறள்</label><textarea id="adminKuralText" rows="2" maxlength="500" placeholder="Enter the Thirukkural couplet"></textarea></div>
+      <div class="field"><label for="adminKuralMeaning">பொருள்</label><textarea id="adminKuralMeaning" rows="2" maxlength="700" placeholder="Enter the meaning in Tamil"></textarea></div>
+     </div>
+     <div class="daily-kural-footer"><span id="kuralSaveMessage">Changes appear on the customer page after saving.</span><button class="btn btn-orange" id="saveKuralButton" type="button">Save Thirukkural</button></div>
+    </section>
+    <div class="stats">
+     <div class="stat"><span>Total posts</span><strong id="totalCount">0</strong></div>
+     <div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div>
+     <div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div>
+    </div>
+    <div class="list-card">
+     <div class="list-toolbar"><div class="tabs"><button class="tab active" data-tab="all">All</button><button class="tab" data-tab="published">Published</button><button class="tab" data-tab="draft">Drafts</button></div><input class="list-search" id="postSearch" type="search" placeholder="Search posts"></div>
+     <div class="table-wrap"><table><thead><tr><th>POST</th><th>TYPE</th><th>STATUS</th><th>DATE</th><th>ACTIONS</th></tr></thead><tbody id="postTable"><tr><td colspan="5"><div class="empty">Loading posts...</div></td></tr></tbody></table></div>
+    </div>
+   </section>
+
+   <section id="editorView" class="hidden">
+    <div class="editor-head"><button class="back" id="backButton">← Back to posts</button><div class="editor-actions"><button class="btn btn-outline" id="previewButton">◉ Preview</button><button class="btn btn-orange" id="topPublishButton">➤ Publish</button></div></div>
+    <div class="editor-grid">
+     <div class="compose">
+      <input class="title-input" id="title" maxlength="220" placeholder="Title" aria-label="Post title">
+      <div id="announcementHint" class="announcement-hint hidden">Announcement mode: enter one short line only. Images and long-form content are disabled for ticker notices.</div>
+      <div class="toolbar" aria-label="Formatting tools">
+       <button class="tool" type="button" title="Bold" data-command="bold"><b>B</b></button>
+       <button class="tool" type="button" title="Italic" data-command="italic"><i>I</i></button>
+       <button class="tool" type="button" title="Underline" data-command="underline"><u>U</u></button>
+       <span class="tool-sep"></span>
+       <button class="tool" type="button" title="Bulleted list" data-command="insertUnorderedList">☷</button>
+       <button class="tool" type="button" title="Numbered list" data-command="insertOrderedList">1.</button>
+       <button class="tool" type="button" title="Insert link" id="linkButton">↗</button>
+       <button class="tool" type="button" title="Undo" data-command="undo">↶</button>
+       <button class="tool" type="button" title="Redo" data-command="redo">↷</button>
+       <span class="tool-sep"></span>
+       <button class="tool" type="button" title="Heading" data-command="formatBlock" data-value="h2">H₂</button>
+       <button class="tool" type="button" title="Quote" data-command="formatBlock" data-value="blockquote">❝</button>
+       <button class="tool" type="button" title="Clear formatting" data-command="removeFormat">Tx</button>
+       <span class="editor-note">Select text, then format</span>
+      </div>
+      <label class="text-label" for="summary" id="summaryLabel">Short description</label>
+      <textarea id="summary" class="summary-input" maxlength="500" placeholder="Write a short preview for customers..."></textarea>
+      <div style="text-align:right;color:#858b90;font-size:10px;margin-top:4px" id="summaryCount">0 / 500</div>
+      <label class="text-label" for="contentEditor" id="contentLabel">Post content</label>
+      <div id="contentEditor" class="content-input" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Start writing your announcement, event details or blog article..."></div>
+      <div class="bottom-actions"><button class="btn btn-light" id="discardButton">Discard</button><div class="right"><button class="btn btn-outline" id="draftButton">Save draft</button><button class="btn btn-orange" id="publishButton">Publish</button></div></div>
+     </div>
+     <div class="settings-column">
+      <div class="side-card">
+       <h3>Post settings</h3>
+       <div class="field"><label for="type">Category</label><select id="type"><option value="announcement">Announcement (ticker)</option><option value="service">Service</option><option value="event">Event</option><option value="blog">Blog / Article</option></select></div>
+       <div class="field" id="eventDateField"><label for="eventDate">Event date (optional)</label><input id="eventDate" type="date"></div>
+      </div>
+      <div class="side-card" id="featuredImageCard">
+       <h3>Featured image</h3>
+       <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+       <div class="image-drop" id="imageDrop" role="button" tabindex="0"><div class="image-icon">▧</div><strong>Click to add an image</strong><small>Choose from your computer · JPG, PNG, WEBP</small></div>
+       <div class="image-preview" id="imagePreview"><img id="previewImg" alt="Featured image preview"><div class="image-preview-actions"><small id="imageName">Selected image</small><button class="mini delete" id="removeImage" type="button">Remove</button></div></div>
+       <div class="progress-wrap" id="progressWrap"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-text" id="progressText">Uploading image...</div></div>
+       <div class="field" style="margin-top:13px"><label for="imageUrl">Or paste an image URL</label><input id="imageUrl" type="url" placeholder="https://..."></div>
+       <div class="helper">Images selected from your computer are uploaded to Firebase Storage. A public download URL is saved with the post.</div>
+      </div>
+      <div class="side-card">
+       <h3>Publishing</h3>
+       <div class="field"><label for="status">Post status</label><select id="status"><option value="published">Published · Public</option><option value="draft">Draft · Private</option></select></div>
+       <div class="helper">Drafts are visible only in this admin panel. Published posts appear on your customer page.</div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,getDoc,setDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getStorage,ref as storageRef,uploadBytesResumable,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyB_YHBbf0ndZgOjA2fcBkMcE96DmY7O7kk",
+ authDomain:"neelesh-agencies.firebaseapp.com",
+ projectId:"neelesh-agencies",
+ storageBucket:"neelesh-agencies.firebasestorage.app",
+ messagingSenderId:"590100078421",
+ appId:"1:590100078421:web:8ca8f90cfe8d9f3aac99dc",
+ measurementId:"G-WKQPEGJT4R"
+};
+const ADMIN_EMAIL="office.neeleshagencies@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);
+let posts=[],editingId=null,currentView="all",selectedFile=null,uploadedImageUrl="",toastTimer=null;
+
+function toast(message,error=false){const el=$("toast");el.textContent=message;el.classList.toggle("error",error);el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",4500);}
+function dateMillis(v){return v?.toDate?v.toDate().getTime():0}
+function formatDate(v){return v?.toDate?v.toDate().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—"}
+function showList(view=currentView){currentView=view;$("editorView").classList.add("hidden");$("listView").classList.remove("hidden");
+ const labels={all:["Posts","Manage website services, announcements, events and articles."],published:["Published","Posts visible to website visitors."],draft:["Drafts","Posts saved but not yet published."],announcement:["Announcements","Important notices shown in the announcement ticker."],service:["Services","Services displayed to customers."],event:["Events","Upcoming and past events."],blog:["Articles","Useful articles and information."]};
+ $("listTitle").textContent=labels[view][0];$("listSub").textContent=labels[view][1];
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===view));renderTable();window.scrollTo(0,0);}
+function updateEditorMode(){
+ const isAnnouncement=$("type").value==="announcement";
+ $("summary").classList.toggle("hidden",isAnnouncement);
+ $("summaryLabel").classList.toggle("hidden",isAnnouncement);
+ $("summaryCount").classList.toggle("hidden",isAnnouncement);
+ $("contentLabel").classList.toggle("hidden",isAnnouncement);
+ $("contentEditor").classList.toggle("hidden",isAnnouncement);
+ document.querySelector(".toolbar").classList.toggle("hidden",isAnnouncement);
+ $("featuredImageCard").classList.toggle("hidden",isAnnouncement);
+ $("eventDateField").classList.toggle("hidden",!isAnnouncement && $("type").value!=="event");
+ $("announcementHint").classList.toggle("hidden",!isAnnouncement);
+ $("title").placeholder=isAnnouncement?"Type your one-line announcement here...":"Post title";
+ $("title").maxLength=isAnnouncement?220:140;
+ if(isAnnouncement){$("summary").value="";$("contentEditor").innerHTML="";$("imageUrl").value="";$("imageFile").value="";selectedFile=null;uploadedImageUrl="";$("imagePreview").style.display="none";}
+}
+function resetEditor(){editingId=null;selectedFile=null;uploadedImageUrl="";$("title").value="";$("summary").value="";$("contentEditor").innerHTML="";$("type").value="announcement";$("status").value="published";$("eventDate").value="";$("imageUrl").value="";$("imageFile").value="";$("imagePreview").style.display="none";$("previewImg").removeAttribute("src");$("progressWrap").style.display="none";$("summaryCount").textContent="0 / 500";$("publishButton").textContent="Publish";}
+function openEditor(post=null){resetEditor();editingId=post?.id||null;
+ if(post){$("title").value=post.title||"";$("summary").value=post.summary||"";$("contentEditor").innerHTML=post.contentHtml||"";if(!post.contentHtml)$("contentEditor").textContent=post.content||"";$("type").value=post.type||"announcement";$("status").value=post.status||"draft";$("eventDate").value=post.eventDate||"";$("imageUrl").value=post.imageUrl||"";uploadedImageUrl=post.imageUrl||"";$("summaryCount").textContent=$("summary").value.length+" / 500";if(post.imageUrl)showImagePreview(post.imageUrl,"Current featured image");}
+ $("publishButton").textContent=editingId?"Update & publish":"Publish";updateEditorMode();$("listView").classList.add("hidden");$("editorView").classList.remove("hidden");window.scrollTo(0,0);}
+function updateStats(){const pub=posts.filter(p=>p.status==="published").length,draft=posts.filter(p=>p.status==="draft").length;$("totalCount").textContent=posts.length;$("publishedCount").textContent=pub;$("draftCount").textContent=draft;$("countAll").textContent=posts.length;$("countPublished").textContent=pub;$("countDraft").textContent=draft;}
+function renderTable(){const body=$("postTable");body.replaceChildren();const term=$("postSearch").value.trim().toLowerCase();
+ const filtered=posts.filter(p=>{const ok=currentView==="all"||(currentView==="published"||currentView==="draft"?p.status===currentView:p.type===currentView);return ok&&[p.title,p.summary,p.content].join(" ").toLowerCase().includes(term)});
+ if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.innerHTML='<div class="empty">No posts found.<br>Click NEW POST to create your first update.</div>';tr.append(td);body.append(tr);return;}
+ filtered.forEach(p=>{const tr=document.createElement("tr");const name=document.createElement("td");name.innerHTML='<div class="post-name"></div><div class="post-sub"></div>';name.querySelector(".post-name").textContent=p.title||"Untitled";name.querySelector(".post-sub").textContent=p.summary||"";
+ const type=document.createElement("td");type.textContent=(p.type||"announcement").toUpperCase();const status=document.createElement("td");const pill=document.createElement("span");pill.className="pill "+(p.status==="published"?"published":"draft");pill.textContent=p.status==="published"?"Published":"Draft";status.append(pill);
+ const date=document.createElement("td");date.textContent=formatDate(p.createdAt);const actions=document.createElement("td");const group=document.createElement("div");group.className="actions";
+ const edit=document.createElement("button");edit.className="mini";edit.textContent="Edit";edit.onclick=()=>openEditor(p);
+ const toggle=document.createElement("button");toggle.className="mini";toggle.textContent=p.status==="published"?"Unpublish":"Publish";toggle.onclick=()=>changeStatus(p);
+ const del=document.createElement("button");del.className="mini delete";del.textContent="Delete";del.onclick=()=>removePost(p);
+ group.append(edit,toggle,del);actions.append(group);tr.append(name,type,status,date,actions);body.append(tr);});}
+async function loadDailyKural(){
+ try{
+  const snap=await getDoc(doc(db,"posts","daily-thirukkural"));
+  if(snap.exists()){
+   const k=snap.data();
+   $("adminKuralNumber").value=k.kuralNumber||"குறள் 1";
+   $("adminKuralText").value=k.kuralText||"";
+   $("adminKuralMeaning").value=k.kuralMeaning||"";
+  }else{
+   $("adminKuralNumber").value="குறள் 1";
+   $("adminKuralText").value="அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.";
+   $("adminKuralMeaning").value="எழுத்துக்கள் அனைத்திற்கும் அகரம் முதன்மையானது; அதுபோல உலகிற்கும் இறைவன் முதன்மையானவன்.";
+  }
+ }catch(e){console.error("Kural load:",e);$("kuralSaveMessage").textContent="Could not load Thirukkural settings: "+e.message;}
+}
+async function saveDailyKural(){
+ const user=auth.currentUser;
+ if(!user||user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){toast("Sign in with the administrator account.",true);return;}
+ const kuralNumber=$("adminKuralNumber").value.trim();
+ const kuralText=$("adminKuralText").value.trim();
+ const kuralMeaning=$("adminKuralMeaning").value.trim();
+ if(!kuralText||!kuralMeaning){toast("Enter both the Thirukkural and its meaning.",true);return;}
+ const btn=$("saveKuralButton");btn.disabled=true;btn.textContent="Saving...";
+ try{
+  await setDoc(doc(db,"posts","daily-thirukkural"),{
+   type:"daily-kural",status:"published",title:"Daily Thirukkural",
+   kuralNumber,kuralText,kuralMeaning,
+   createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+  },{merge:true});
+  $("kuralSaveMessage").textContent="Saved successfully. The customer page will show the updated Thirukkural.";
+  toast("Daily Thirukkural updated.");
+ }catch(e){console.error(e);$("kuralSaveMessage").textContent="Could not save: "+e.message;toast("Could not save Thirukkural: "+e.message,true);}
+ finally{btn.disabled=false;btn.textContent="Save Thirukkural";}
+}
+async function loadPosts(){ $("postTable").innerHTML='<tr><td colspan="5"><div class="empty">Loading posts...</div></td></tr>';
+ try{const snap=await getDocs(query(collection(db,"posts"),orderBy("createdAt","desc")));posts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.id!=="daily-thirukkural");posts.sort((a,b)=>dateMillis(b.createdAt)-dateMillis(a.createdAt));updateStats();renderTable();}
+ catch(e){console.error(e);$("postTable").innerHTML='<tr><td colspan="5"><div class="empty">Unable to load posts: '+escapeHtml(e.message)+'</div></td></tr>';toast("Could not load posts. Check Firestore rules.",true);}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function changeStatus(p){try{const status=p.status==="published"?"draft":"published";await updateDoc(doc(db,"posts",p.id),{status,updatedAt:serverTimestamp()});p.status=status;updateStats();renderTable();toast(status==="published"?"Post published.":"Post moved to drafts.");}catch(e){toast(e.message,true);}}
+async function removePost(p){if(!confirm('Delete "'+(p.title||"this post")+'" permanently?'))return;try{await deleteDoc(doc(db,"posts",p.id));posts=posts.filter(x=>x.id!==p.id);updateStats();renderTable();toast("Post deleted.");}catch(e){toast("Delete failed: "+e.message,true);}}
+function showImagePreview(url,name){$("previewImg").src=url;$("imageName").textContent=name||"Featured image";$("imagePreview").style.display="block";$("previewImg").onerror=()=>{$("imagePreview").style.display="none";toast("Image preview could not be loaded.",true);};}
+function chooseImage(){ $("imageFile").click(); }
+$("imageDrop").addEventListener("click",chooseImage);$("imageDrop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseImage();}});
+$("imageFile").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){toast("Choose an image file.",true);return;}if(file.size>8*1024*1024){toast("Image must be 8 MB or smaller.",true);return;}selectedFile=file;uploadedImageUrl="";$("imageUrl").value="";showImagePreview(URL.createObjectURL(file),file.name);});
+$("removeImage").addEventListener("click",()=>{selectedFile=null;uploadedImageUrl="";$("imageFile").value="";$("imageUrl").value="";$("imagePreview").style.display="none";});
+$("imageUrl").addEventListener("input",()=>{selectedFile=null;uploadedImageUrl=$("imageUrl").value.trim();if(uploadedImageUrl)showImagePreview(uploadedImageUrl,"Image URL");else $("imagePreview").style.display="none";});
+async function uploadSelectedImage(){
+ if(!selectedFile)return $("imageUrl").value.trim()||uploadedImageUrl;
+ const user=auth.currentUser;if(!user)throw new Error("Please sign in again.");
+ const safeName=selectedFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=`post-images/${user.uid}/${Date.now()}-${safeName}`;
+ const fileRef=storageRef(storage,path);
+ $("progressWrap").style.display="block";$("progressBar").style.width="0%";$("progressText").textContent="Uploading image...";
+ const task=uploadBytesResumable(fileRef,selectedFile,{contentType:selectedFile.type});
+ const url=await new Promise((resolve,reject)=>{task.on("state_changed",snapshot=>{const pct=Math.round(snapshot.bytesTransferred/snapshot.totalBytes*100);$("progressBar").style.width=pct+"%";$("progressText").textContent="Uploading image... "+pct+"%";},reject,async()=>{try{resolve(await getDownloadURL(task.snapshot.ref));}catch(e){reject(e);}});});
+ uploadedImageUrl=url;selectedFile=null;$("imageFile").value="";$("imageUrl").value=url;$("progressText").textContent="Image uploaded successfully.";return url;
+}
+async function savePost(forceStatus){const user=auth.currentUser;if(!user||user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){toast("Sign in with the administrator account.",true);return;}
+ const type=$("type").value;
+ const title=$("title").value.trim();
+ const summary=type==="announcement"?title:$("summary").value.trim();
+ const contentHtml=type==="announcement"?"":$("contentEditor").innerHTML.trim();
+ const plainContent=type==="announcement"?title:$("contentEditor").innerText.trim();
+ if(!title||(type!=="announcement"&&(!summary||!plainContent))){toast(type==="announcement"?"Enter a one-line announcement.":"Enter a title, short description and post content.",true);return;}
+ const buttons=[$("publishButton"),$("draftButton"),$("topPublishButton")];buttons.forEach(b=>b.disabled=true);
+ try{const imageUrl=type==="announcement"?"":await uploadSelectedImage();const data={title,summary,content:plainContent,contentHtml,type,status:forceStatus||$("status").value,imageUrl:type==="announcement"?"":imageUrl,eventDate:type==="event"?$("eventDate").value:"",updatedAt:serverTimestamp()};
+ if(editingId){await updateDoc(doc(db,"posts",editingId),data);toast(data.status==="published"?"Post updated and published.":"Draft updated.");}
+ else{await addDoc(collection(db,"posts"),{...data,createdAt:serverTimestamp()});toast(data.status==="published"?"Post published successfully.":"Draft saved successfully.");}
+ resetEditor();await loadPosts();showList(currentView);
+ }catch(e){console.error(e);toast("Could not save: "+(e.code||"")+ " "+e.message,true);}
+ finally{buttons.forEach(b=>b.disabled=false);}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();if(email!==ADMIN_EMAIL.toLowerCase()){$("loginMessage").textContent="This is not the configured admin email.";return;}$("loginButton").disabled=true;$("loginButton").textContent="Signing in...";$("loginMessage").textContent="";try{await signInWithEmailAndPassword(auth,email,$("password").value);}catch(err){$("loginMessage").textContent=err.code+": "+err.message;$("loginButton").disabled=false;$("loginButton").textContent="Sign in";}});
+$("logoutButton").addEventListener("click",()=>signOut(auth));
+$("newPostButton").onclick=()=>openEditor();$("topNewButton").onclick=()=>openEditor();$("backButton").onclick=()=>showList();$("discardButton").onclick=()=>{if(confirm("Discard this post?")){resetEditor();showList();}};
+$("publishButton").onclick=()=>savePost("published");$("topPublishButton").onclick=()=>savePost("published");$("draftButton").onclick=()=>savePost("draft");
+$("summary").addEventListener("input",()=>$("summaryCount").textContent=$("summary").value.length+" / 500");
+$("type").addEventListener("change",updateEditorMode);
+$("saveKuralButton").addEventListener("click",saveDailyKural);
+$("postSearch").addEventListener("input",renderTable);$("topSearch").addEventListener("input",()=>{$("postSearch").value=$("topSearch").value;renderTable();});
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showList(b.dataset.view)));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showList(b.dataset.tab)));
+$("menuToggle").addEventListener("click",()=>{const s=$("sidebar");s.style.display=s.style.display==="none"?"block":"none";});
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{ $("contentEditor").focus();document.execCommand(b.dataset.command,false,b.dataset.value||null);}));
+$("linkButton").addEventListener("click",()=>{const url=prompt("Enter the link URL (https://...)");if(url){$("contentEditor").focus();document.execCommand("createLink",false,url);}});
+$("previewButton").addEventListener("click",()=>{const title=$("title").value.trim()||"Post preview";const text=$("contentEditor").innerText;const w=window.open("","_blank");if(!w){toast("Allow pop-ups to preview.",true);return;}w.document.write("<!doctype html><html><head><title>"+escapeHtml(title)+"</title><meta name='viewport' content='width=device-width'><style>body{font:16px/1.7 Arial;max-width:760px;margin:45px auto;padding:0 20px;color:#222}h1{line-height:1.2}</style></head><body><h1>"+escapeHtml(title)+"</h1><p>"+escapeHtml($("summary").value)+"</p><hr><div>"+$("contentEditor").innerHTML+"</div></body></html>");w.document.close();});
+onAuthStateChanged(auth,async user=>{if(user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");await loadPosts();await loadDailyKural();showList("all");}else{if(user){await signOut(auth);$("loginMessage").textContent="This account is not authorized.";}$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginButton").disabled=false;$("loginButton").textContent="Sign in";}});
+</script>
+<style>
+#contentEditor:empty:before{content:attr(data-placeholder);color:#9aa0a6;pointer-events:none}
+#contentEditor:focus{outline:1px solid #1a73e8;outline-offset:1px}
+#contentEditor img{max-width:100%;height:auto}
+</style>
+</body>
+</html>

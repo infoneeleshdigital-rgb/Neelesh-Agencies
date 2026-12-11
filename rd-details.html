@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RD Account Details | Neelesh Agencies</title>
+  <meta name="description" content="View your India Post Recurring Deposit account details linked to your mobile number, from Neelesh Agencies." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#b5121b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --red:#b5121b;--red-dark:#790d15;--gold:#f2c66d;
+      --ink:#20242b;--muted:#687080;--line:rgba(255,255,255,.72);
+      --green:#16834a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;color:var(--ink);
+      font-family:'Inter',Arial,Helvetica,sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%,rgba(255,255,255,.95),transparent 28%),
+        radial-gradient(circle at 88% 18%,rgba(255,221,190,.55),transparent 25%),
+        linear-gradient(135deg,#fff7f3 0%,#f3f4f8 48%,#f8e9e9 100%);
+    }
+    .wrap{max-width:920px;margin:30px auto;padding:0 16px 36px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .back{color:var(--red);font-size:13px;font-weight:800;text-decoration:none;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 5px 18px #45101812;transition:.2s}
+    .back:hover{transform:translateY(-2px);box-shadow:0 9px 22px #45101820}
+    .brand{text-align:center;margin-bottom:24px}
+    .mark{
+      display:inline-grid;place-items:center;width:64px;height:64px;color:#fff;
+      border-radius:20px;font-weight:900;font-size:22px;letter-spacing:-1px;
+      background:linear-gradient(145deg,#e33b43 0%,#b5121b 55%,#790d15 100%);
+      box-shadow:inset 0 2px 2px #ffffff70,inset 0 -4px 8px #57050c55,0 12px 25px #b5121b35;
+      border:1px solid #ffffff90;
+    }
+    .brand h1{font-size:25px;letter-spacing:1.4px;margin:12px 0 5px;font-weight:900}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+    .card{
+      position:relative;overflow:hidden;background:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:25px;
+      box-shadow:0 18px 48px rgba(45,24,31,.09),inset 0 1px 0 #fff;
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    }
+    .card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#8f0d16,#df444b,#f3cf84,#b5121b)}
+    h2{font-size:20px;margin:0 0 8px;font-weight:800}
+    .sub{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.6}
+    label{display:block;font-size:13px;font-weight:800;margin:14px 0 8px}
+    input{
+      width:100%;padding:16px;border:1px solid #dfe1e8;border-radius:14px;
+      font-size:16px;font-family:inherit;background:rgba(255,255,255,.9);
+      box-shadow:inset 0 2px 5px #1b24300a;transition:.2s
+    }
+    input:focus{outline:none;border-color:#c52a33;box-shadow:0 0 0 4px rgba(181,18,27,.10),inset 0 2px 5px #1b24300a}
+    button,.passbook-btn{
+      display:inline-flex;justify-content:center;align-items:center;gap:9px;
+      border:1px solid rgba(255,255,255,.38);border-radius:14px;
+      background:linear-gradient(145deg,#e13b44 0%,#b5121b 58%,#850d16 100%);
+      color:#fff;font-weight:800;padding:14px 19px;cursor:pointer;font-family:inherit;
+      text-decoration:none;text-align:center;
+      box-shadow:inset 0 1px 1px #ffffff70,inset 0 -3px 6px #52070d45,0 9px 20px #b5121b2b;
+      transition:transform .2s,box-shadow .2s,filter .2s
+    }
+    button:hover,.passbook-btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:inset 0 1px 1px #ffffff80,0 13px 25px #b5121b38}
+    button:active,.passbook-btn:active{transform:translateY(0)}
+    button:disabled{opacity:.6;cursor:wait;transform:none}
+    .primary{width:100%;margin-top:17px;min-height:52px;font-size:15px}
+    .error{display:none;background:#fff0f0;color:#a3151c;padding:12px 14px;border:1px solid #ffd4d4;border-radius:12px;font-size:13px;margin-top:13px}
+    .hidden{display:none!important}
+    .head,.account-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .small{background:linear-gradient(145deg,#555d6b,#303642);padding:10px 14px;font-size:12px;border-radius:12px;box-shadow:inset 0 1px 1px #ffffff50,0 6px 14px #15192320}
+    .muted{color:var(--muted);font-size:13px}
+    .account{
+      background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(250,247,247,.88));
+      border:1px solid #ece4e5;border-radius:19px;padding:18px;margin-top:15px;
+      box-shadow:0 8px 22px #31151a0a,inset 0 1px 0 #fff
+    }
+    .rd{font-size:15px;font-weight:900}
+    .pill{font-size:11px;background:#e7f7ed;color:#146b3d;padding:6px 11px;border-radius:20px;font-weight:800;border:1px solid #ccebd7}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px}
+    .metric{
+      background:linear-gradient(145deg,#fff,#f5f6f9);border:1px solid #e9eaf0;
+      border-radius:14px;padding:14px;min-height:86px;box-shadow:inset 0 1px 0 #fff
+    }
+    .metric span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700}
+    .metric strong{font-size:21px;word-break:break-word}
+    .green{color:var(--green)}.red{color:var(--red)}
+    .passbook-wrap{margin-top:20px;padding:17px;border-radius:18px;background:linear-gradient(135deg,#fff8e9,#fff 60%,#f9eeee);border:1px solid #f0dfbd;text-align:center}
+    .passbook-wrap p{font-size:13px;color:#68616a;margin:0 0 12px;line-height:1.5}
+    .passbook-btn{width:100%;min-height:50px;background:linear-gradient(145deg,#d9a94f,#b7832c 55%,#8f5e19);box-shadow:inset 0 1px 1px #ffffffa8,inset 0 -3px 6px #70420c45,0 9px 20px #a9782828}
+    .footer{text-align:center;color:#858b97;font-size:11px;line-height:1.6;padding:18px 10px}
+    @media(max-width:560px){
+      .wrap{margin:17px auto;padding:0 12px 25px}
+      .card{padding:19px;border-radius:20px}
+      .brand h1{font-size:21px}
+      .account{padding:14px}
+      .metric{padding:11px;min-height:78px}
+      .metric strong{font-size:18px}
+      .head{align-items:flex-start}
+      .small{white-space:nowrap}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topbar">
+    <a class="back" href="index.html">&larr; Back to home</a>
+  </nav>
+
+  <header class="brand">
+    <div class="mark">NA</div>
+    <h1>NEELESH AGENCIES</h1>
+    <p>India Post Recurring Deposit &middot; Account Details</p>
+  </header>
+
+  <section id="searchCard" class="card">
+    <h2>RD Account Enquiry</h2>
+    <p class="sub">Enter your registered mobile number to view your RD account details.</p>
+    <form id="form" novalidate>
+      <label for="mobile">Registered Mobile Number</label>
+      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="tel-national" required />
+      <button id="btn" class="primary" type="submit">View My RD Details</button>
+      <div id="error" class="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="head">
+        <div>
+          <h2 id="custName">Customer Name</h2>
+          <p class="sub" style="margin:5px 0 0">Registered mobile: <b id="mobileShown"></b></p>
+        </div>
+        <button class="small" id="newSearch" type="button">New Search</button>
+      </div>
+      <p class="muted">RD accounts linked to this mobile number</p>
+      <div id="accounts"></div>
+      <div class="passbook-wrap">
+        <p>Need to view or download your RD passbook? Open the dedicated passbook page.</p>
+        <a class="passbook-btn" href="RDPASSBOOK.HTML" aria-label="Open RD Passbook">
+          <span aria-hidden="true">▤</span> Open / Download RD Passbook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Information displayed is based on records maintained by Neelesh Agencies. This is not a live India Post account statement.</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // RD lookup Apps Script deployment
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9yLAdmYbbpJDu5VWsAfCygjWQiIJd9HWbUXJeHCm_b7JIWtT236YO3O9g7eQy9h0S/exec";
+  var TIMEOUT_MS = 15000;
+
+  var form = document.getElementById("form");
+  var mobileInput = document.getElementById("mobile");
+  var button = document.getElementById("btn");
+  var errorBox = document.getElementById("error");
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+  }
+
+  function clearError() {
+    errorBox.textContent = "";
+    errorBox.style.display = "none";
+  }
+
+  function setLoading(isLoading) {
+    button.disabled = isLoading;
+    button.textContent = isLoading ? "Searching..." : "View My RD Details";
+  }
+
+  // JSONP request: loads the response as a script, which works from any
+  // origin (including a file opened from disk) without CORS restrictions.
+  function lookup(mobile, onSuccess, onFailure) {
+    var callbackName = "rdLookup_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    var script = document.createElement("script");
+    var done = false;
+
+    function cleanup() {
+      done = true;
+      clearTimeout(timer);
+      delete window[callbackName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    var timer = setTimeout(function () {
+      if (done) return;
+      cleanup();
+      onFailure("The request timed out. Please try again.");
+    }, TIMEOUT_MS);
+
+    window[callbackName] = function (data) {
+      if (done) return;
+      cleanup();
+      onSuccess(data);
+    };
+
+    script.onerror = function () {
+      if (done) return;
+      cleanup();
+      onFailure("Unable to reach the server. Check your connection and try again.");
+    };
+
+    script.src = SCRIPT_URL + "?" + new URLSearchParams({
+      action: "rd",
+      mobile: mobile,
+      callback: callbackName
+    }).toString();
+
+    document.body.appendChild(script);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearError();
+
+    var mobile = mobileInput.value.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      showError("Enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setLoading(true);
+
+    lookup(
+      mobile,
+      function (data) {
+        setLoading(false);
+        if (!data || !data.success) {
+          showError((data && data.error) || "Unable to retrieve details. Please try again.");
+          return;
+        }
+        render(data);
+      },
+      function (message) {
+        setLoading(false);
+        showError(message);
+      }
+    );
+  });
+
+  function render(data) {
+    document.getElementById("searchCard").classList.add("hidden");
+    document.getElementById("results").classList.remove("hidden");
+    document.getElementById("custName").textContent = data.name || "Customer Details";
+    document.getElementById("mobileShown").textContent = data.mobile;
+
+    var root = document.getElementById("accounts");
+    root.replaceChildren();
+
+    data.accounts.forEach(function (account) {
+      var card = document.createElement("div");
+      card.className = "account";
+
+      var title = document.createElement("div");
+      title.className = "account-title";
+
+      var rd = document.createElement("b");
+      rd.className = "rd";
+      rd.textContent = "RD Account: " + (account.rdNumber || "—");
+
+      var tag = document.createElement("span");
+      tag.className = "pill";
+      tag.textContent = "Active";
+
+      title.append(rd, tag);
+      card.append(title);
+
+      var grid = document.createElement("div");
+      grid.className = "grid";
+
+      var fields = [
+        ["Monthly Installment", account.monthlyInstallment, ""],
+        ["Total Amount Paid", account.totalAmountPaid, "green"],
+        ["Installments Paid", account.installmentsPaid, ""],
+        ["Remaining Installments", account.remainingInstallments, "red"]
+      ];
+
+      fields.forEach(function (f) {
+        var metric = document.createElement("div");
+        metric.className = "metric";
+
+        var label = document.createElement("span");
+        label.textContent = f[0];
+
+        var value = document.createElement("strong");
+        value.className = f[2];
+        value.textContent = (f[1] === "" || f[1] === null || f[1] === undefined) ? "—" : f[1];
+
+        metric.append(label, value);
+        grid.append(metric);
+      });
+
+      card.append(grid);
+      root.append(card);
+    });
+  }
+
+  document.getElementById("newSearch").addEventListener("click", function () {
+    document.getElementById("results").classList.add("hidden");
+    document.getElementById("searchCard").classList.remove("hidden");
+    form.reset();
+    clearError();
+    mobileInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
