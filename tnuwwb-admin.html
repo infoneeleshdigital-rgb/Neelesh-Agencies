@@ -131,27 +131,59 @@ button:focus-visible{outline:3px solid rgba(229,80,104,.42)!important;outline-of
   .login-foot{font-size:9px;gap:5px}
 }
 
+
+/* Complete visual refresh: light glass, red-white-yellow palette */
+:root{--navy:#8f172b;--blue:#bd2b43;--ink:#30252a;--muted:#8c7b80;--line:#f0dfe2;--bg:#fff9f8;--white:#fff;--green:#16845b;--amber:#a86b08;--red:#c6283d}
+body{background:#fff9f8;color:var(--ink);font-family:"DM Sans",sans-serif}
+/* Login: split editorial layout, clear hierarchy and calm whitespace */
+.login{min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;padding:34px 20px;background:radial-gradient(ellipse at 8% 10%,rgba(246,190,201,.5),transparent 32%),radial-gradient(ellipse at 94% 90%,rgba(255,226,143,.34),transparent 32%),linear-gradient(135deg,#fff8f8 0%,#fff 53%,#fffaf0 100%)}
+.login-orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px)}.login-orb-one{width:420px;height:420px;left:-220px;bottom:-245px;background:rgba(210,55,78,.08)}.login-orb-two{width:360px;height:360px;right:-170px;top:-200px;background:rgba(246,203,85,.13)}
+.login-shell{width:min(920px,100%);border:1px solid rgba(255,255,255,.96);border-radius:28px;background:rgba(255,255,255,.76);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 28px 90px rgba(111,30,45,.10),0 4px 16px rgba(111,30,45,.035),inset 0 1px #fff;overflow:hidden}
+.login-shell:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#991b32 0%,#d9475d 48%,#f4cf63 100%)}
+.login-brandline{height:84px;display:flex;align-items:center;gap:13px;padding:0 42px;border-bottom:1px solid rgba(238,220,222,.75)}
+.brandmark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#d9445b,#95172d);color:#fff;font:800 17px "Plus Jakarta Sans";box-shadow:0 7px 17px rgba(151,23,45,.2)}
+.brandname{font:700 14px "Plus Jakarta Sans";letter-spacing:.1px;color:#392b30}.brandname b{font-weight:800;color:#8f172b}
+.admin-tag{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #f0dfb3;border-radius:30px;background:linear-gradient(120deg,#fffdf5,#fff8e4);color:#8b6418;font-size:9px;font-weight:800;letter-spacing:1px}.admin-tag i{width:7px;height:7px;border-radius:50%;background:#d3a52e;box-shadow:0 0 0 3px #d3a52e20}
+.login-content{display:grid;grid-template-columns:1fr 390px;gap:55px;align-items:center;padding:54px 62px 52px}
+.login-copy{max-width:390px}.login-kicker{display:inline-block;color:#a42b42;font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:18px}.login-copy h1{margin:0;color:#302329;font:800 clamp(38px,5vw,54px)/1.04 "Plus Jakarta Sans";letter-spacing:-2px}.login-copy h1 em{font-style:normal;color:#b72a43}.login-copy>p{max-width:340px;margin:18px 0 27px;color:#817176;font-size:13px;line-height:1.8}.login-feature{display:flex;align-items:center;gap:10px;margin:12px 0;color:#68575d;font-size:11px;font-weight:600}.feature-check{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#fff4d9;color:#9a6c12;font-size:11px;font-weight:900}
+.login-form-panel{padding:27px 25px 20px;border:1px solid rgba(255,255,255,.98);border-radius:21px;background:rgba(255,255,255,.88);box-shadow:0 15px 40px rgba(111,30,45,.075),inset 0 1px #fff}
+.form-heading{display:flex;align-items:center;gap:12px;margin-bottom:23px}.form-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fff0f2,#fff8e4);color:#a9233c;font-size:21px}.form-heading h2{margin:0;color:#38282e;font:800 17px "Plus Jakarta Sans"}.form-heading p{margin:4px 0 0;color:#97878b;font-size:11px}
+.login-form-panel .field{display:grid;gap:8px;margin:15px 0}.login-form-panel .field label{font-size:9px;letter-spacing:1.1px;font-weight:800;color:#806b71}.login-input-wrap{position:relative}.input-symbol{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#b78a91;font-size:15px;pointer-events:none}.login-input-wrap input{width:100%;height:48px;padding:0 13px 0 40px;border:1px solid #eadde0;border-radius:12px;background:#fff;color:#382b30;font-size:12px;outline:0;transition:.18s}.login-input-wrap input::placeholder{color:#b7a9ad}.login-input-wrap input:focus{border-color:#c94a60;box-shadow:0 0 0 4px rgba(198,40,61,.085)}
+.login-submit{width:100%;height:49px;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;padding:0 17px;border:1px solid rgba(150,20,43,.2);border-radius:12px!important;background:linear-gradient(110deg,#a51e36 0%,#d13d55 68%,#d9a52e 160%)!important;color:#fff!important;font-size:12px;font-weight:800;box-shadow:0 8px 18px rgba(157,26,49,.18),inset 0 1px rgba(255,255,255,.22)!important}.login-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 22px rgba(157,26,49,.23)!important}.login-arrow{font-size:18px;transition:transform .18s}.login-submit:hover .login-arrow{transform:translateX(3px)}
+.login-error{min-height:0;margin:10px 0 0;color:#b42336;font-size:11px;line-height:1.5}.login-security{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:19px;padding-top:15px;border-top:1px solid #f1e7e9;color:#98888d;font-size:9px;font-weight:700}.security-dot{width:15px;height:15px;display:grid;place-items:center;border-radius:50%;background:#eaf7f0;color:#16845b;font-size:9px}.security-divider{width:3px;height:3px;border-radius:50%;background:#d7c8cb;margin:0 3px}.login-bottom{display:flex;justify-content:space-between;gap:12px;padding:14px 42px;border-top:1px solid rgba(238,220,222,.7);color:#aa999d;font-size:8px;font-weight:800;letter-spacing:1px}
+/* Main admin workspace */
+.app{background:transparent;grid-template-columns:248px minmax(0,1fr)}.side{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,248,247,.94));color:#60464d;border-right:1px solid #f0dfe2;box-shadow:8px 0 28px rgba(111,30,45,.045);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.side .brand{color:#392b30}.side .brandmark{background:linear-gradient(145deg,#d9445b,#95172d)}.navlabel{color:#b28b91}.nav button{color:#755f65;border:1px solid transparent;border-radius:12px!important;margin:3px 0}.nav button.active,.nav button:hover{background:linear-gradient(105deg,#fff0f2,#fff8e4)!important;border-color:#f0d9dd!important;color:#941b32!important;box-shadow:inset 3px 0 #bd2b43,0 5px 14px rgba(150,30,50,.055)!important}.sidefoot{color:#a08c91}
+.main{min-width:0;background:transparent}.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #f0e3e5}.top h2{color:#38282e}.content{padding:27px;max-width:1540px}.welcome h1{color:#38252b;letter-spacing:-.5px}.welcome .muted{color:#938186}
+.panel,.stat,.modal,.timeline-item,.profileitem,.history-chip,.searchbar{background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 12px 34px rgba(128,35,51,.06),0 2px 8px rgba(128,35,51,.025),inset 0 1px rgba(255,255,255,.95)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.panel,.stat{border-radius:19px}.stat{position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#c52d45,#f0c85b)}.stat small{color:#8d7a80}.stat strong{color:#941b30}.panel h3{color:#443139}.panelhead{border-bottom:1px solid #f5e9eb;padding-bottom:10px}
+.field label{color:#795d64}.field input,.field select,.field textarea,.toolbar input,.toolbar select{background:rgba(255,255,255,.94)!important;border:1px solid #ead9dd!important;color:#382b30;border-radius:11px!important}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:#ce5265!important;box-shadow:0 0 0 4px rgba(198,40,61,.08)!important;outline:0}
+button,.primary,.secondary,.danger,.tab,.application-edit{border-radius:11px!important;font-weight:750;transition:transform .16s ease,box-shadow .18s ease,filter .18s ease!important}button:not(:disabled):active{transform:translateY(1px)}.primary{background:linear-gradient(120deg,#a51e36,#d13d55 72%,#d8a52f 160%)!important;color:#fff!important;border:1px solid #a51e36!important;box-shadow:0 6px 15px rgba(164,28,50,.16),inset 0 1px rgba(255,255,255,.2)!important}.secondary{background:linear-gradient(120deg,#fff,#fff7df)!important;color:#8d5e18!important;border:1px solid #efdfb5!important;box-shadow:0 4px 12px rgba(168,115,22,.07)!important}.danger{background:linear-gradient(120deg,#fff5f5,#ffe9eb)!important;color:#b42336!important;border:1px solid #f2cbd1!important}.application-edit{background:linear-gradient(120deg,#fff0f2,#fff8e6)!important;color:#9b2439!important;border:1px solid #efd6d9!important}.tab{background:#fff;border:1px solid #eee1e3;color:#79666c}.tab.active{background:linear-gradient(110deg,#ffedf0,#fff6d9);border-color:#edcbd1;color:#971f35}.tablewrap{border:1px solid #f0e4e6;border-radius:14px;background:rgba(255,255,255,.75);overflow:auto}th{background:#fff8f4;color:#987e84;border-bottom:1px solid #f0e3e5}td{border-bottom:1px solid #f4eaec;color:#514047}tbody tr:hover{background:#fffaf0}.pill.pending{background:#fff5d9;color:#94600a}.pill.submitted{background:#f2f3f5;color:#626a76}.pill.clarification{background:#fff0e4;color:#b45b18}.pill.approved,.pill.paid,.pill.completed{background:#eaf8f0;color:#16845b}.pill.rejected,.pill.overdue{background:#fff0f1;color:#bd263b}.modalback{background:rgba(65,30,38,.38);backdrop-filter:blur(5px)}.modal{background:rgba(255,255,255,.96)!important;border-radius:22px}.notice,.credential-note{background:linear-gradient(110deg,#fff9e8,#fff);border:1px solid #f1e1b7;color:#795b20}.empty{background:#fffafa;border-radius:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{background:rgba(255,255,255,.94);border-right:0;border-bottom:1px solid #f0dfe2}.nav button{background:#fff;border:1px solid #f0e1e4}.nav button.active{background:linear-gradient(100deg,#fff0f2,#fff8df)!important}.content{padding:17px}}
+@media(max-width:760px){.login-content{grid-template-columns:1fr;gap:25px;padding:34px 28px}.login-copy h1{font-size:39px}.login-copy>p{margin:12px 0 15px}.login-feature{display:none}.login-form-panel{padding:23px 20px 18px}.login-brandline{padding:0 25px;height:72px}.login-bottom{padding:13px 25px}}
+@media(max-width:480px){.login{padding:16px 12px}.login-shell{border-radius:21px}.login-brandline{gap:9px;padding:0 17px}.brandmark{width:38px;height:38px}.brandname{font-size:11px}.admin-tag{font-size:8px;padding:7px 8px}.login-content{padding:27px 17px}.login-copy h1{font-size:35px}.login-bottom{padding:12px 17px;font-size:7px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:13px}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
-<section id="loginView" class="login"><div class="login-card">
-  <div class="login-brand">
-    <div class="brand"><span class="brandmark">N</span><span>NEELESH DIGITAL SEVA</span></div>
-    <span class="admin-tag"><span></span> ADMIN ACCESS</span>
+<section id="loginView" class="login">
+  <div class="login-orb login-orb-one"></div><div class="login-orb login-orb-two"></div>
+  <div class="login-shell">
+    <div class="login-brandline"><span class="brandmark">N</span><span class="brandname">NEELESH <b>DIGITAL SEVA</b></span><span class="admin-tag"><i></i> ADMIN PORTAL</span></div>
+    <div class="login-content">
+      <div class="login-copy"><span class="login-kicker">TNUWWB · MANAGEMENT CONSOLE</span><h1>Welcome<br><em>back.</em></h1><p>Securely access your administration workspace to manage customer profiles and application records.</p><div class="login-feature"><span class="feature-check">✓</span><span>Private administrator access</span></div><div class="login-feature"><span class="feature-check">✓</span><span>Customer records and application tracking</span></div></div>
+      <div class="login-form-panel"><div class="form-heading"><span class="form-icon">↗</span><div><h2>Admin sign in</h2><p>Enter your credentials to continue.</p></div></div>
+        <form id="loginForm">
+          <div class="field"><label for="email">EMAIL ADDRESS</label><div class="login-input-wrap"><span class="input-symbol">✉</span><input id="email" type="email" required autocomplete="username" placeholder="admin@example.com"></div></div>
+          <div class="field"><label for="password">PASSWORD</label><div class="login-input-wrap"><span class="input-symbol">⌑</span><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></div></div>
+          <button class="primary login-submit" id="loginButton" type="submit"><span>Sign in to dashboard</span><span class="login-arrow">→</span></button>
+        </form>
+        <p id="loginError" class="login-error" role="alert"></p>
+        <div class="login-security"><span class="security-dot">✓</span><span>Secure sign-in</span><span class="security-divider"></span><span>Admin only</span></div>
+      </div>
+    </div>
+    <div class="login-bottom"><span>NEELESH DIGITAL SEVA</span><span>AUTHORIZED ADMINISTRATOR ACCESS</span></div>
   </div>
-  <div class="login-intro">
-    <p class="login-eyebrow">TNUWWB MANAGEMENT</p>
-    <h1>Welcome back</h1>
-    <p class="muted">Sign in to manage your customer portfolio.</p>
-  </div>
-  <form id="loginForm">
-    <div class="field"><label for="email">ADMIN EMAIL</label><input id="email" type="email" required autocomplete="username" placeholder="Enter your admin email"></div>
-    <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></div>
-    <button class="primary login-submit" id="loginButton" type="submit"><span>Sign in securely</span><span aria-hidden="true">→</span></button>
-  </form>
-  <p id="loginError" class="login-error" role="alert"></p>
-  <div class="login-foot"><span class="secure-icon">✓</span><span>Protected administrator access</span><i></i><span>No customer login</span></div>
-</div></section>
+</section>
 <section id="appView" class="app hidden">
 <aside class="side"><div class="brand"><span class="brandmark">N</span><span>NEELESH<br>DIGITAL SEVA</span></div><div><div class="navlabel">WORKSPACE</div><nav class="nav">
 <button data-page="dashboard" class="active">▦ &nbsp; Dashboard</button><button data-page="customers">♙ &nbsp; Customers</button><button data-page="reminders">◷ &nbsp; Upcoming reminders</button><button data-page="claims">▤ &nbsp; Education claims</button><button data-page="life">✚ &nbsp; Life certificates</button>
