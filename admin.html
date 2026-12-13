@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Neelesh Agencies | Posts</title>
 <style>
@@ -389,7 +389,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show
 $("menuToggle").addEventListener("click",()=>{const s=$("sidebar");s.style.display=s.style.display==="none"?"block":"none";});
 document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{ $("contentEditor").focus();document.execCommand(b.dataset.command,false,b.dataset.value||null);}));
 $("linkButton").addEventListener("click",()=>{const url=prompt("Enter the link URL (https://...)");if(url){$("contentEditor").focus();document.execCommand("createLink",false,url);}});
-$("previewButton").addEventListener("click",()=>{const title=$("title").value.trim()||"Post preview";const text=$("contentEditor").innerText;const w=window.open("","_blank");if(!w){toast("Allow pop-ups to preview.",true);return;}w.document.write("<!doctype html><html><head><title>"+escapeHtml(title)+"</title><meta name='viewport' content='width=device-width'><style>body{font:16px/1.7 Arial;max-width:760px;margin:45px auto;padding:0 20px;color:#222}h1{line-height:1.2}</style></head><body><h1>"+escapeHtml(title)+"</h1><p>"+escapeHtml($("summary").value)+"</p><hr><div>"+$("contentEditor").innerHTML+"</div></body></html>");w.document.close();});
+$("previewButton").addEventListener("click",()=>{const title=$("title").value.trim()||"Post preview";const text=$("contentEditor").innerText;const w=window.open("","_blank");if(!w){toast("Allow pop-ups to preview.",true);return;}w.document.write("<!doctype html><html><head><title>"+escapeHtml(title)+"</title><style>body{font:16px/1.7 Arial;max-width:760px;margin:45px auto;padding:0 20px;color:#222}h1{line-height:1.2}</style></head><body><h1>"+escapeHtml(title)+"</h1><p>"+escapeHtml($("summary").value)+"</p><hr><div>"+$("contentEditor").innerHTML+"</div></body></html>");w.document.close();});
 onAuthStateChanged(auth,async user=>{if(user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");await loadPosts();await loadDailyKural();showList("all");}else{if(user){await signOut(auth);$("loginMessage").textContent="This account is not authorized.";}$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginButton").disabled=false;$("loginButton").textContent="Sign in";}});
 </script>
 <style>
