@@ -15,10 +15,10 @@ body{
  margin:0;min-height:100vh;color:var(--ink);
  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
  background:
-  rgba(255,45,91,.24),
-  rgba(174,0,48,.18),
-  rgba(255,116,143,.19),
-  #fff5f7;
+  radial-gradient(ellipse at 12% 12%,rgba(255,45,91,.24),transparent 33%),
+  radial-gradient(ellipse at 88% 18%,rgba(174,0,48,.18),transparent 30%),
+  radial-gradient(ellipse at 52% 95%,rgba(255,116,143,.19),transparent 35%),
+  linear-gradient(135deg,#fff5f7 0%,#f9e8ed 48%,#fff 100%);
  background-attachment:fixed;
 }
 body:before,body:after{
@@ -28,7 +28,7 @@ body:before{width:300px;height:300px;top:18%;left:-150px;background:rgba(220,20,
 body:after{width:380px;height:380px;right:-190px;bottom:4%;background:rgba(255,85,120,.12)}
 .wrap{max-width:1000px;margin:30px auto;padding:0 15px}
 .top,.panel{
- background:rgba(255,255,255,.76);
+ background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.36));
  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
  border:1px solid rgba(255,255,255,.82);
  box-shadow:0 18px 48px rgba(117,5,34,.10),inset 0 1px 0 rgba(255,255,255,.9);
@@ -36,19 +36,19 @@ body:after{width:380px;height:380px;right:-190px;bottom:4%;background:rgba(255,8
 .top{position:relative;overflow:hidden;border-radius:27px;padding:27px 29px;margin-bottom:19px}
 .top:after{
  content:"";position:absolute;width:240px;height:240px;right:-75px;top:-135px;border-radius:50%;
- background:rgba(226,24,68,.22);
+ background:radial-gradient(circle,rgba(226,24,68,.22),rgba(226,24,68,0) 70%);
 }
 .brand{font-size:26px;font-weight:850;letter-spacing:1.2px;color:#a30b2d}
 .sub{color:var(--muted);font-size:13px}
 h1{font-size:24px;margin:15px 0 5px;color:#421a29;letter-spacing:-.4px}
 .intro{color:#766a75;margin:0}
-.home-btn{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:750;color:#fff;background:#85051f;box-shadow:0 7px 18px rgba(172,8,49,.20),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .18s,box-shadow .18s}
+.home-btn{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(115deg,#85051f,#c50d3b 58%,#f04465);box-shadow:0 7px 18px rgba(172,8,49,.20),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .18s,box-shadow .18s}
 .home-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(172,8,49,.25)}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:19px}
 .panel{position:relative;overflow:hidden;border-radius:25px;padding:24px}
 .panel:before{
  content:"";position:absolute;pointer-events:none;right:-70px;top:-95px;width:190px;height:190px;
- background:rgba(244,46,91,.12);
+ background:radial-gradient(circle,rgba(244,46,91,.12),transparent 70%);
 }
 h2{position:relative;font-size:17px;margin:0 0 17px;color:#9d102d}
 label{display:block;font-weight:750;font-size:13px;margin:14px 0 7px;color:#512b38}
@@ -69,16 +69,16 @@ button{
 }
 button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 24px rgba(155,9,43,.20)}
 .primary{
- color:white;background:#8f0626;
+ color:white;background:linear-gradient(115deg,#8f0626 0%,#c50d3b 48%,#f04465 100%);
  box-shadow:0 9px 20px rgba(172,8,49,.22),inset 0 1px 0 rgba(255,255,255,.27);
 }
 .secondary{
- color:#94102e;background:rgba(255,255,255,.9);
+ color:#94102e;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,231,237,.75));
  border:1px solid rgba(183,21,59,.16);box-shadow:0 5px 14px rgba(125,12,42,.06);
 }
 .buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:19px}
 .result{
- position:relative;background:rgba(255,255,255,.78);
+ position:relative;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,239,243,.62));
  border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:19px;margin-top:14px;
  box-shadow:inset 0 1px 0 #fff,0 10px 25px rgba(121,12,42,.055);
 }
@@ -88,7 +88,7 @@ button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 
 }
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .metric{
- background:rgba(255,255,255,.88);
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.52));
  border:1px solid rgba(255,255,255,.95);padding:14px;border-radius:15px;
  box-shadow:0 5px 15px rgba(121,12,42,.045),inset 0 1px 0 #fff;
 }
@@ -102,7 +102,7 @@ button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 
 #quote{display:none}
 .footer{text-align:center;color:#806f79;font-size:12px;margin:21px 0 32px}
 .quote-head{
- text-align:center;background:#78051d;
+ text-align:center;background:linear-gradient(120deg,#78051d 0%,#ad0b32 48%,#e83b5e 100%);
  color:#fff;padding:24px 18px;border-radius:13px 13px 0 0;
  border-bottom:5px solid #f2c2cc;margin-bottom:20px;
 }
@@ -140,7 +140,6 @@ button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 
  #quote .sign{font-size:8pt!important;margin-top:21px!important;padding-top:7px!important}
 }
 </style>
-<link rel="stylesheet" href="design-system.css" />
 </head>
 <body>
 <div class="wrap">
