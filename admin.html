@@ -27,20 +27,20 @@
  --shadow:0 12px 34px rgba(45,24,39,.07);
 }
 body{background:#f7f5f7;color:var(--ink);font-family:Inter,"DM Sans",Arial,sans-serif}
-#loginScreen{background:radial-gradient(circle at 15% 10%,#f7e8eb,transparent 35%),radial-gradient(circle at 90% 85%,#f5edda,transparent 30%),#f7f5f7}
+#loginScreen{background:#f7e8eb,#f5edda,#f7f5f7}
 .login-card{border:1px solid #fff;border-radius:24px;box-shadow:0 22px 65px rgba(63,25,42,.12);padding:34px}
-.blogger-mark{background:linear-gradient(145deg,#a6223a,#6d1023);border-radius:14px;box-shadow:0 8px 18px #8f1b2d2b}
+.blogger-mark{background:#a6223a;border-radius:14px;box-shadow:0 8px 18px #8f1b2d2b}
 .login-card h1{font-weight:800;letter-spacing:-.7px}
 .login-card p{font-size:13px}
 input,select,textarea{border-radius:11px;border-color:#e4dfe6;padding:12px 13px}
 input:focus,select:focus,textarea:focus{border-color:#b35b6c;box-shadow:0 0 0 3px #9b1c3115}
 .btn{border-radius:10px;padding:10px 15px;transition:.18s}
-.btn-orange{background:linear-gradient(135deg,#9b1c31,#c23a51);box-shadow:0 7px 17px #9b1c3125}
-.btn-orange:hover{background:linear-gradient(135deg,#7d1427,#a9273e);transform:translateY(-1px)}
+.btn-orange{background:#9b1c31;box-shadow:0 7px 17px #9b1c3125}
+.btn-orange:hover{background:#7d1427;transform:translateY(-1px)}
 .btn-light{border:1px solid #e8e2e8;background:#fff}
 .btn-outline{border-radius:10px}
 .topbar{height:70px;padding:0 clamp(14px,3vw,34px);background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid #eee8ed}
-.brand .blogger-mark{background:linear-gradient(145deg,#a6223a,#6d1023)}
+.brand .blogger-mark{background:#a6223a}
 .brand strong{font-weight:800;color:#641426;letter-spacing:.1px}
 .brand small{font-size:10px;color:#a1848c}
 .hamburger{border-radius:10px;padding:7px 10px}
@@ -50,11 +50,11 @@ input:focus,select:focus,textarea:focus{border-color:#b35b6c;box-shadow:0 0 0 3p
 .avatar{background:#f8e9ed;color:#8e1b30;border:1px solid #f0d8df}
 .layout{min-height:calc(100vh - 70px)}
 .sidebar{width:238px;flex-basis:238px;background:#fff;border-right:1px solid #eee8ed;padding:24px 13px}
-.new-post{width:100%;border-radius:12px;background:linear-gradient(135deg,#9b1c31,#bd354d);color:#fff;border:0;box-shadow:0 9px 20px #9b1c3126;font-weight:800;padding:13px 16px;text-align:center}
+.new-post{width:100%;border-radius:12px;background:#9b1c31;color:#fff;border:0;box-shadow:0 9px 20px #9b1c3126;font-weight:800;padding:13px 16px;text-align:center}
 .new-post:hover{transform:translateY(-1px)}
 .nav-heading{padding:20px 13px 7px;color:#a09aa3;font-size:9px}
 .nav-item{border-radius:11px;margin:3px 0;padding:12px 13px;color:#56515c;gap:12px}
-.nav-item.active{background:linear-gradient(90deg,#f9e9ed,#fff5f6);color:#8e1b30}
+.nav-item.active{background:#f9e9ed;color:#8e1b30}
 .nav-item.active .ico{color:#a4233b}
 .nav-item .ico{color:#8a8791}
 .main{background:transparent;padding:30px clamp(18px,3vw,46px) 60px}
@@ -106,7 +106,7 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
 .image-drop:hover{border-color:#a92a42;background:#fff8fa}
 .image-drop .image-icon{color:#9b1c31}
 .image-preview{border-radius:12px;border-color:#eee7ed}
-.progress-bar{background:linear-gradient(90deg,#8f1b2d,#d7a943)}
+.progress-bar{background:#8f1b2d}
 .bottom-actions{padding-top:14px;border-top:1px solid #f0ebef}
 #toast{border-radius:12px;box-shadow:0 12px 32px #23121d26}
 .empty{color:#8d8490}
@@ -114,7 +114,7 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
 @media(max-width:650px){.sidebar{width:62px;flex-basis:62px}.main{padding:20px 12px 40px}.page-head h1{font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:21px}.compose{padding:15px}.title-input{font-size:22px}.toolbar{top:60px}.content-input{min-height:310px}.settings-column{grid-template-columns:1fr}}
 
 
-.daily-kural-admin{margin:0 0 22px;padding:19px 21px;border:1px solid #fff;border-radius:17px;background:linear-gradient(120deg,rgba(255,255,255,.97),rgba(255,249,239,.93));box-shadow:0 8px 25px rgba(45,24,39,.055)}
+.daily-kural-admin{margin:0 0 22px;padding:19px 21px;border:1px solid #fff;border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 8px 25px rgba(45,24,39,.055)}
 .daily-kural-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
 .daily-kural-kicker{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#a17b39}
 .daily-kural-head h2{font-size:16px;margin:4px 0;color:#3b303a}
@@ -132,7 +132,7 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
 @media(max-width:560px){.daily-kural-fields{grid-template-columns:1fr}.daily-kural-fields .field:first-child{grid-column:auto}.daily-kural-footer{align-items:flex-start;flex-direction:column}}
 
 </style>
-<link rel="stylesheet" href="site-refresh.css">
+<link rel="stylesheet" href="design-system.css" />
 </head>
 <body>
 

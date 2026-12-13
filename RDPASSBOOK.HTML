@@ -24,8 +24,8 @@
       font-family: Inter, "Segoe UI", Arial, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 12% 12%, rgba(153,27,27,.07), transparent 28%),
-        radial-gradient(circle at 90% 85%, rgba(214,168,79,.12), transparent 25%),
+        rgba(153,27,27,.07),
+        rgba(214,168,79,.12),
         #fafafa;
     }
     .page { width: min(100%, 540px); text-align: center; }
@@ -43,7 +43,7 @@
       position: absolute;
       inset: 0 0 auto;
       height: 5px;
-      background: linear-gradient(90deg, var(--red-dark), var(--gold), var(--red));
+      background: var(--red-dark);
     }
     .brand {
       display: inline-flex;
@@ -124,7 +124,7 @@
       .icon-wrap { margin-top: 28px; }
     }
   </style>
-<link rel="stylesheet" href="site-refresh.css">
+<link rel="stylesheet" href="design-system.css" />
 </head>
 <body>
   <main class="page">

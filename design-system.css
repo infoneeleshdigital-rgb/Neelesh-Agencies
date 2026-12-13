@@ -1,0 +1,51 @@
+
+/* Neelesh Agencies | shared solid-colour government/fintech design system */
+:root{
+ --na-navy:#142B4A;--na-blue:#174EA6;--na-royal:#2563EB;--na-teal:#0F766E;
+ --na-green:#15803D;--na-red:#B42318;--na-yellow:#EAB308;--na-orange:#EA580C;
+ --na-purple:#7047B8;--na-cyan:#0891B2;--na-white:#FFFFFF;--na-pearl:#F8FAFC;
+ --na-grey:#F1F5F9;--na-border:#D7DEE8;--na-slate:#334155;--na-ink:#172033;
+ --na-radius:16px;--na-shadow:0 8px 24px rgba(20,43,74,.08),0 2px 6px rgba(20,43,74,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{color:var(--na-slate);background:var(--na-pearl);font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{color:var(--na-ink);letter-spacing:-.025em}
+a{transition:color .18s ease}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+ outline:3px solid rgba(37,99,235,.32)!important;outline-offset:2px!important
+}
+button,.btn,[type=button],[type=submit],[role=button]{
+ min-height:44px;border-radius:10px;font-weight:700;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease
+}
+button:hover,.btn:hover,[type=button]:hover,[type=submit]:hover,[role=button]:hover{transform:translateY(-1px)}
+input,select,textarea{
+ min-height:46px;border:1px solid #C8D2E0;border-radius:10px;background:#fff;color:var(--na-ink);
+ box-shadow:inset 0 1px 2px rgba(20,43,74,.025);transition:border-color .18s ease,box-shadow .18s ease
+}
+input:focus,select:focus,textarea:focus{border-color:var(--na-royal)!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important;outline:0}
+textarea{min-height:110px}
+table{border-collapse:separate;border-spacing:0}
+th{background:var(--na-navy);color:#fff;font-weight:750}
+td,th{border-color:var(--na-border)}
+tr:nth-child(even) td{background:#F7F9FC}
+img{max-width:100%;height:auto}
+.card,.panel,.content,.hero-card,.service-card,.login-card,.section-card,.calculator-card,.form-card,.info-card,.policy-card,.post-card,.update-card,.stat-card,.feature-card,.service-item{
+ border:1px solid var(--na-border);border-radius:var(--na-radius);box-shadow:var(--na-shadow)
+}
+.site-header,header:not(.no-redesign),.topbar:not(.no-redesign){
+ border-bottom:1px solid var(--na-border)
+}
+.site-header,header:not(.no-redesign){background:rgba(255,255,255,.97)}
+footer,.site-footer{background:var(--na-navy);color:#E7EEF8}
+footer a,.site-footer a{color:#E7EEF8}
+.badge,.status-badge,.status{font-weight:750}
+@media(max-width:767px){
+ body{font-size:14px}
+ .wrap{max-width:100%;width:100%}
+ button,.btn,[type=button],[type=submit]{max-width:100%}
+ table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
