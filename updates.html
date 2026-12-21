@@ -451,6 +451,15 @@ main.main > .kural-card .kural-meaning{font-size:12px;line-height:1.6;margin:4px
 .post-image-frame{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:#eee8eb;border-radius:inherit}
 .post-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
 .thiruvalluvar-art{display:block;object-fit:contain;object-position:center center;max-width:100%;height:auto}
+
+/* Sequential Thirukkural presentation */
+.kural-chapter{font-size:11px;font-weight:700;color:#92743c;margin:0 0 9px;line-height:1.5}
+.kural-card[aria-busy="true"] .kural-content{opacity:.78}
+.kural-loading{display:inline-flex;align-items:center;gap:9px;color:#8b7b7d;font-family:"DM Sans",Arial,sans-serif;font-size:12px;font-weight:600}
+.kural-loading:before{content:"";width:13px;height:13px;border:2px solid #ead9dc;border-top-color:#941b2b;border-radius:50%;animation:kuralSpin .8s linear infinite}
+@keyframes kuralSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kural-loading:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -478,6 +487,7 @@ main.main > .kural-card .kural-meaning{font-size:12px;line-height:1.6;margin:4px
    </div>
    <div class="kural-content">
     <div class="kural-label" id="customerKuralNumber">திருக்குறள்</div>
+    <div class="kural-chapter" id="customerKuralChapter" hidden></div>
     <div class="kural-verse" id="customerKuralText"><span class="kural-loading">இன்றைய குறள் ஏற்றப்படுகிறது…</span></div>
     <div class="kural-divider"></div>
     <div class="kural-meaning-title">பொருள்</div>
@@ -528,6 +538,61 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
+
+// Thirukkural is loaded from public JSON files, independently of Firestore.
+// The browser stores its own sequence position, so visitors do not affect one another.
+async function loadSequentialKural(){
+ const card=$("dailyKuralCard");
+ card.hidden=true;
+ card.setAttribute("aria-busy","true");
+ try{
+  const dataUrl="https://raw.githubusercontent.com/tk120404/thirukkural/master/thirukkural.json";
+  const detailUrl="https://raw.githubusercontent.com/tk120404/thirukkural/master/detail.json";
+  const [dataResponse,detailResponse]=await Promise.all([fetch(dataUrl,{cache:"force-cache"}),fetch(detailUrl,{cache:"force-cache"})]);
+  if(!dataResponse.ok||!detailResponse.ok)throw new Error("Thirukkural JSON could not be downloaded.");
+  const [data,details]=await Promise.all([dataResponse.json(),detailResponse.json()]);
+  const chapters=[];
+  const walk=items=>{
+   (items||[]).forEach(item=>{
+    if(item.start&&item.end)chapters.push({start:Number(item.start),end:Number(item.end),name:item.name||""});
+    if(item.section?.detail)walk(item.section.detail);
+    if(item.chapterGroup?.detail)walk(item.chapterGroup.detail);
+    if(item.chapters?.detail)walk(item.chapters.detail);
+   });
+  };
+  walk(details);
+  const records=(data.kural||[]).map(k=>{
+   const number=Number(k.Number);
+   const chapter=chapters.find(c=>number>=c.start&&number<=c.end);
+   return {number,text:[k.Line1,k.Line2].filter(Boolean).join("\n"),meaning:k.sp||k.mv||k.mk||k.Translation||"",chapter:chapter?.name||""};
+  }).filter(k=>Number.isInteger(k.number)&&k.number>=1&&k.number<=1330&&k.text.trim()&&k.meaning.trim()).sort((a,b)=>a.number-b.number);
+  if(records.length!==1330)throw new Error(`Expected 1330 Kurals, received ${records.length}.`);
+  const key="neelesh_agencies_thirukkural_next_number_v1";
+  let nextNumber=1;
+  try{
+   const saved=Number.parseInt(localStorage.getItem(key)||"1",10);
+   if(Number.isInteger(saved)&&saved>=1&&saved<=1330)nextNumber=saved;
+  }catch(storageError){console.warn("Kural sequence storage unavailable; starting at Kural 1.",storageError);}
+  const selected=records[nextNumber-1];
+  try{localStorage.setItem(key,String(nextNumber===1330?1:nextNumber+1));}
+  catch(storageError){console.warn("Could not save the next Kural number.",storageError);}
+  $("customerKuralNumber").textContent="குறள் · "+selected.number;
+  const verseEl=$("customerKuralText");
+  verseEl.replaceChildren();
+  selected.text.split("\n").forEach((line,index)=>{if(index)verseEl.append(document.createElement("br"));verseEl.append(document.createTextNode(line));});
+  $("customerKuralMeaning").textContent=selected.meaning;
+  const chapterEl=$("customerKuralChapter");
+  chapterEl.textContent=selected.chapter;
+  chapterEl.hidden=!selected.chapter;
+  card.hidden=false;
+  card.setAttribute("aria-busy","false");
+ }catch(error){
+  card.hidden=true;
+  card.setAttribute("aria-busy","false");
+  console.error("Thirukkural JSON load failed:",error);
+ }
+}
+loadSequentialKural();
 let allPosts=[],activeType="all";
 const safeDate=v=>v?.toDate?v.toDate().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
 function safeRichHtml(html){
@@ -610,31 +675,12 @@ $("search").addEventListener("input",render);
 try{
  const snap=await getDocs(query(collection(db,"posts"),where("status","==","published")));
  allPosts=snap.docs.map(d=>({id:d.id,...d.data()}));
- // Choose the latest edited published Kural, not the first arbitrary query result.
- const kuralPosts=allPosts.filter(p=>p.id==="daily-thirukkural"||p.type==="daily-kural");
- const toMillis=v=>{
-  if(v?.toMillis)return v.toMillis();
-  if(v instanceof Date)return v.getTime();
-  if(typeof v==="string"){const n=Date.parse(v);return Number.isFinite(n)?n:0;}
-  return 0;
- };
- kuralPosts.sort((a,b)=>(toMillis(b.updatedAt)||toMillis(b.modifiedAt)||toMillis(b.createdAt))-(toMillis(a.updatedAt)||toMillis(a.modifiedAt)||toMillis(a.createdAt)));
- const dailyKural=kuralPosts[0],kuralCard=$("dailyKuralCard");
- if(dailyKural&&String(dailyKural.kuralText||"").trim()){
-  $("customerKuralNumber").textContent=dailyKural.kuralNumber||"இன்றைய திருக்குறள்";
-  const verseWords=String(dailyKural.kuralText).trim().split(/\s+/).filter(Boolean);
-  const verse=$("customerKuralText");
-  verse.replaceChildren(document.createTextNode(verseWords.slice(0,4).join(" ")));
-  if(verseWords.length>4){verse.append(document.createElement("br"));verse.append(document.createTextNode(verseWords.slice(4).join(" ")));}
-  $("customerKuralMeaning").textContent=dailyKural.kuralMeaning||"";
-  kuralCard.hidden=false;kuralCard.setAttribute("aria-busy","false");
- }else{kuralCard.hidden=true;}
  allPosts=allPosts.filter(p=>p.type!=="daily-kural"&&p.id!=="daily-thirukkural");
  allPosts.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
  renderTicker();render();
 }catch(err){
  console.error("Customer updates load failed:",err);
- $("dailyKuralCard").hidden=true;$("resultCount").textContent="Updates unavailable";
+ $("resultCount").textContent="Updates unavailable";
  const e=document.createElement("div");e.className="empty";
  const strong=document.createElement("strong");strong.textContent="We couldn't load the updates";
  const small=document.createElement("small");small.textContent="Please refresh the page or try again later.";
