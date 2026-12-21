@@ -114,22 +114,47 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
 @media(max-width:650px){.sidebar{width:62px;flex-basis:62px}.main{padding:20px 12px 40px}.page-head h1{font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:21px}.compose{padding:15px}.title-input{font-size:22px}.toolbar{top:60px}.content-input{min-height:310px}.settings-column{grid-template-columns:1fr}}
 
 
-.daily-kural-admin{margin:0 0 22px;padding:19px 21px;border:1px solid #fff;border-radius:17px;background:linear-gradient(120deg,rgba(255,255,255,.97),rgba(255,249,239,.93));box-shadow:0 8px 25px rgba(45,24,39,.055)}
-.daily-kural-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
-.daily-kural-kicker{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#a17b39}
-.daily-kural-head h2{font-size:16px;margin:4px 0;color:#3b303a}
-.daily-kural-head p{font-size:11px;color:#817985;margin:0}
-.daily-kural-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#f4e8d2;color:#8a6730;font-family:serif;font-size:19px;font-weight:800}
-.daily-kural-fields{display:grid;grid-template-columns:120px 1fr 1fr;gap:12px;align-items:start}
-.daily-kural-fields .field{margin:0}
-.daily-kural-fields textarea{min-height:67px;resize:vertical}
-.daily-kural-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
-.daily-kural-footer span{font-size:10px;color:#827a84}
-.announcement-hint{margin:-8px 0 17px;padding:10px 12px;border-radius:10px;background:#fff5df;color:#805c20;font-size:11px}
-#title{width:100%}
-#title:focus{outline:0}
-@media(max-width:850px){.daily-kural-fields{grid-template-columns:1fr 1fr}.daily-kural-fields .field:first-child{grid-column:1/-1}}
-@media(max-width:560px){.daily-kural-fields{grid-template-columns:1fr}.daily-kural-fields .field:first-child{grid-column:auto}.daily-kural-footer{align-items:flex-start;flex-direction:column}}
+/* Dashboard alignment refinements */
+.main{min-width:0}
+.page-head{align-items:center;flex-wrap:wrap}
+.page-head>div{min-width:0}
+.list-card,.stats,.editor-grid,.compose,.settings-column{min-width:0}
+.table-wrap{max-width:100%;overscroll-behavior-x:contain}
+.actions{flex-wrap:wrap}
+.post-sub{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .main{padding-left:22px;padding-right:22px}
+  .editor-grid{grid-template-columns:minmax(0,1fr)}
+  .settings-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .topbar{height:auto;min-height:64px;gap:8px}
+  .top-left,.top-right{min-width:0}
+  .brand strong{font-size:13px}
+  .brand .blogger-mark{width:32px;height:32px}
+  .top-right{gap:6px}
+  #logoutButton{padding:8px 9px;font-size:11px}
+  .layout{min-width:0}
+  .sidebar{flex:0 0 56px;width:56px}
+  .main{padding:18px 10px 36px;min-width:0}
+  .page-head{align-items:flex-start}
+  .page-head h1{font-size:20px}
+  #topNewButton{padding:9px 10px;font-size:11px;white-space:nowrap}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat{padding:10px 8px}
+  .stat span{font-size:10px}
+  .stat strong{font-size:19px}
+  .list-toolbar{padding:12px;gap:9px}
+  .tabs{gap:3px}
+  .tab{padding:7px 9px;font-size:11px}
+  .list-search{width:100%;max-width:none}
+  .compose{padding:13px}
+  .editor-head{flex-wrap:wrap}
+  .editor-actions{width:100%;justify-content:flex-end}
+  .settings-column{grid-template-columns:minmax(0,1fr)}
+  .bottom-actions{align-items:stretch}
+  .bottom-actions .right{width:100%;justify-content:flex-end}
+}
 
 </style>
 </head>
@@ -168,19 +193,7 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
   <main class="main">
    <section id="listView">
     <div class="page-head"><div><h1 id="listTitle">Posts</h1><p id="listSub">Manage your website announcements, events and articles.</p></div><button class="btn btn-orange" id="topNewButton">＋ NEW POST</button></div>
-    <section class="daily-kural-admin">
-     <div class="daily-kural-head">
-      <div><span class="daily-kural-kicker">DAILY CONTENT</span><h2>திருக்குறள் · Daily Thirukkural</h2><p>Edit the couplet and its meaning shown on your customer page.</p></div>
-      <span class="daily-kural-icon">கு</span>
-     </div>
-     <div class="daily-kural-fields">
-      <div class="field"><label for="adminKuralNumber">Kural number</label><input id="adminKuralNumber" type="text" maxlength="20" placeholder="e.g. குறள் 1"></div>
-      <div class="field"><label for="adminKuralText">திருக்குறள்</label><textarea id="adminKuralText" rows="2" maxlength="500" placeholder="Enter the Thirukkural couplet"></textarea></div>
-      <div class="field"><label for="adminKuralMeaning">பொருள்</label><textarea id="adminKuralMeaning" rows="2" maxlength="700" placeholder="Enter the meaning in Tamil"></textarea></div>
-     </div>
-     <div class="daily-kural-footer"><span id="kuralSaveMessage">Changes appear on the customer page after saving.</span><button class="btn btn-orange" id="saveKuralButton" type="button">Save Thirukkural</button></div>
-    </section>
-    <div class="stats">
+<div class="stats">
      <div class="stat"><span>Total posts</span><strong id="totalCount">0</strong></div>
      <div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div>
      <div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div>
@@ -251,7 +264,7 @@ td{padding:15px 16px;border-bottom-color:#f1edf1}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,getDoc,setDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {getStorage,ref as storageRef,uploadBytesResumable,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 const firebaseConfig={
@@ -305,40 +318,6 @@ function renderTable(){const body=$("postTable");body.replaceChildren();const te
  const toggle=document.createElement("button");toggle.className="mini";toggle.textContent=p.status==="published"?"Unpublish":"Publish";toggle.onclick=()=>changeStatus(p);
  const del=document.createElement("button");del.className="mini delete";del.textContent="Delete";del.onclick=()=>removePost(p);
  group.append(edit,toggle,del);actions.append(group);tr.append(name,type,status,date,actions);body.append(tr);});}
-async function loadDailyKural(){
- try{
-  const snap=await getDoc(doc(db,"posts","daily-thirukkural"));
-  if(snap.exists()){
-   const k=snap.data();
-   $("adminKuralNumber").value=k.kuralNumber||"குறள் 1";
-   $("adminKuralText").value=k.kuralText||"";
-   $("adminKuralMeaning").value=k.kuralMeaning||"";
-  }else{
-   $("adminKuralNumber").value="குறள் 1";
-   $("adminKuralText").value="அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.";
-   $("adminKuralMeaning").value="எழுத்துக்கள் அனைத்திற்கும் அகரம் முதன்மையானது; அதுபோல உலகிற்கும் இறைவன் முதன்மையானவன்.";
-  }
- }catch(e){console.error("Kural load:",e);$("kuralSaveMessage").textContent="Could not load Thirukkural settings: "+e.message;}
-}
-async function saveDailyKural(){
- const user=auth.currentUser;
- if(!user||user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){toast("Sign in with the administrator account.",true);return;}
- const kuralNumber=$("adminKuralNumber").value.trim();
- const kuralText=$("adminKuralText").value.trim();
- const kuralMeaning=$("adminKuralMeaning").value.trim();
- if(!kuralText||!kuralMeaning){toast("Enter both the Thirukkural and its meaning.",true);return;}
- const btn=$("saveKuralButton");btn.disabled=true;btn.textContent="Saving...";
- try{
-  await setDoc(doc(db,"posts","daily-thirukkural"),{
-   type:"daily-kural",status:"published",title:"Daily Thirukkural",
-   kuralNumber,kuralText,kuralMeaning,
-   createdAt:serverTimestamp(),updatedAt:serverTimestamp()
-  },{merge:true});
-  $("kuralSaveMessage").textContent="Saved successfully. The customer page will show the updated Thirukkural.";
-  toast("Daily Thirukkural updated.");
- }catch(e){console.error(e);$("kuralSaveMessage").textContent="Could not save: "+e.message;toast("Could not save Thirukkural: "+e.message,true);}
- finally{btn.disabled=false;btn.textContent="Save Thirukkural";}
-}
 async function loadPosts(){ $("postTable").innerHTML='<tr><td colspan="5"><div class="empty">Loading posts...</div></td></tr>';
  try{const snap=await getDocs(query(collection(db,"posts"),orderBy("createdAt","desc")));posts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.id!=="daily-thirukkural");posts.sort((a,b)=>dateMillis(b.createdAt)-dateMillis(a.createdAt));updateStats();renderTable();}
  catch(e){console.error(e);$("postTable").innerHTML='<tr><td colspan="5"><div class="empty">Unable to load posts: '+escapeHtml(e.message)+'</div></td></tr>';toast("Could not load posts. Check Firestore rules.",true);}}
@@ -382,7 +361,7 @@ $("newPostButton").onclick=()=>openEditor();$("topNewButton").onclick=()=>openEd
 $("publishButton").onclick=()=>savePost("published");$("topPublishButton").onclick=()=>savePost("published");$("draftButton").onclick=()=>savePost("draft");
 $("summary").addEventListener("input",()=>$("summaryCount").textContent=$("summary").value.length+" / 500");
 $("type").addEventListener("change",updateEditorMode);
-$("saveKuralButton").addEventListener("click",saveDailyKural);
+
 $("postSearch").addEventListener("input",renderTable);$("topSearch").addEventListener("input",()=>{$("postSearch").value=$("topSearch").value;renderTable();});
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showList(b.dataset.view)));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showList(b.dataset.tab)));
@@ -390,7 +369,7 @@ $("menuToggle").addEventListener("click",()=>{const s=$("sidebar");s.style.displ
 document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{ $("contentEditor").focus();document.execCommand(b.dataset.command,false,b.dataset.value||null);}));
 $("linkButton").addEventListener("click",()=>{const url=prompt("Enter the link URL (https://...)");if(url){$("contentEditor").focus();document.execCommand("createLink",false,url);}});
 $("previewButton").addEventListener("click",()=>{const title=$("title").value.trim()||"Post preview";const text=$("contentEditor").innerText;const w=window.open("","_blank");if(!w){toast("Allow pop-ups to preview.",true);return;}w.document.write("<!doctype html><html><head><title>"+escapeHtml(title)+"</title><style>body{font:16px/1.7 Arial;max-width:760px;margin:45px auto;padding:0 20px;color:#222}h1{line-height:1.2}</style></head><body><h1>"+escapeHtml(title)+"</h1><p>"+escapeHtml($("summary").value)+"</p><hr><div>"+$("contentEditor").innerHTML+"</div></body></html>");w.document.close();});
-onAuthStateChanged(auth,async user=>{if(user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");await loadPosts();await loadDailyKural();showList("all");}else{if(user){await signOut(auth);$("loginMessage").textContent="This account is not authorized.";}$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginButton").disabled=false;$("loginButton").textContent="Sign in";}});
+onAuthStateChanged(auth,async user=>{if(user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");await loadPosts();showList("all");}else{if(user){await signOut(auth);$("loginMessage").textContent="This account is not authorized.";}$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginButton").disabled=false;$("loginButton").textContent="Sign in";}});
 </script>
 <style>
 #contentEditor:empty:before{content:attr(data-placeholder);color:#9aa0a6;pointer-events:none}
