@@ -690,3 +690,35 @@ try{
 </script>
 </body>
 </html>
+/* Desktop and laptop: keep the Kural explanation directly below the verse. */
+main.main > .kural-card .kural-content{
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:stretch !important;
+ gap:0 !important;
+ min-width:0;
+}
+main.main > .kural-card .kural-label{
+ align-self:flex-start;
+ white-space:normal;
+ margin:0 0 8px !important;
+}
+main.main > .kural-card .kural-verse{
+ width:100%;
+}
+main.main > .kural-card .kural-divider{
+ display:block !important;
+ width:100%;
+}
+main.main > .kural-card .kural-meaning-title{
+ display:block !important;
+ margin-top:2px;
+}
+main.main > .kural-card .kural-meaning{
+ grid-column:auto !important;
+ width:100%;
+ margin:4px 0 7px !important;
+}
+main.main > .kural-card .kural-credit{
+ align-self:flex-end;
+}
