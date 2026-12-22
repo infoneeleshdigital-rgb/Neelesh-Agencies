@@ -445,6 +445,37 @@ main.main > .kural-card .kural-meaning{font-size:12px;line-height:1.6;margin:4px
 .fullcontent img{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:640px){.post h3{min-height:0}.summary{min-height:0}.post-body{padding:16px}.card-bottom{margin-top:16px}}
+
+/* Final Kural alignment: verse first, explanation directly below on every screen. */
+main.main > .kural-card{
+ display:grid;
+ grid-template-columns:minmax(170px,.7fr) minmax(0,1.8fr);
+ align-items:center;
+}
+main.main > .kural-card .kural-content{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:center;
+ gap:0!important;
+ min-width:0;
+ width:100%;
+}
+main.main > .kural-card .kural-label{
+ display:inline-block;
+ align-self:flex-start;
+ white-space:normal;
+ margin:0 0 7px!important;
+}
+main.main > .kural-card .kural-verse{display:block;width:100%;margin:0!important}
+main.main > .kural-card .kural-divider{display:block!important;width:100%;margin:8px 0!important}
+main.main > .kural-card .kural-meaning-title{display:block!important;margin:0 0 3px!important}
+main.main > .kural-card .kural-meaning{display:block!important;grid-column:auto!important;width:100%;margin:0 0 5px!important}
+main.main > .kural-card .kural-credit{align-self:flex-end}
+@media(max-width:700px){
+ main.main > .kural-card{grid-template-columns:1fr;gap:8px}
+}
+
 </style>
 <style id="image-fit-final-fix">
 /* Consistent image framing: landscape thumbnails crop cleanly without distortion. */
@@ -594,7 +625,18 @@ async function loadSequentialKural(){
 }
 loadSequentialKural();
 let allPosts=[],activeType="all";
-const safeDate=v=>v?.toDate?v.toDate().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+function toMillis(value){
+ if(!value)return 0;
+ if(typeof value.toMillis==="function")return value.toMillis();
+ if(typeof value.toDate==="function")return value.toDate().getTime();
+ if(value instanceof Date)return value.getTime();
+ const parsed=Date.parse(value);
+ return Number.isFinite(parsed)?parsed:0;
+}
+function safeDate(value){
+ const ms=toMillis(value);
+ return ms?new Date(ms).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+}
 function safeRichHtml(html){
  const parsed=new DOMParser().parseFromString(String(html||""),"text/html");
  const allowed=new Set(["P","BR","B","STRONG","I","EM","U","UL","OL","LI","H2","H3","BLOCKQUOTE","A"]);
@@ -683,42 +725,14 @@ try{
  $("resultCount").textContent="Updates unavailable";
  const e=document.createElement("div");e.className="empty";
  const strong=document.createElement("strong");strong.textContent="We couldn't load the updates";
- const small=document.createElement("small");small.textContent="Please refresh the page or try again later.";
- e.append(strong,small);$("posts").replaceChildren(e);
+ const small=document.createElement("small");
+ const detail=document.createElement("small");
+ small.textContent="Please refresh the page or try again later.";
+ detail.textContent=(err.code||"firebase-error")+": "+(err.message||"Unknown error");
+ detail.style.cssText="display:block;margin-top:9px;max-width:760px;margin-left:auto;margin-right:auto;overflow-wrap:anywhere;opacity:.78";
+ e.append(strong,small,detail);$("posts").replaceChildren(e);
 }
 
 </script>
 </body>
 </html>
-/* Desktop and laptop: keep the Kural explanation directly below the verse. */
-main.main > .kural-card .kural-content{
- display:flex !important;
- flex-direction:column !important;
- align-items:stretch !important;
- gap:0 !important;
- min-width:0;
-}
-main.main > .kural-card .kural-label{
- align-self:flex-start;
- white-space:normal;
- margin:0 0 8px !important;
-}
-main.main > .kural-card .kural-verse{
- width:100%;
-}
-main.main > .kural-card .kural-divider{
- display:block !important;
- width:100%;
-}
-main.main > .kural-card .kural-meaning-title{
- display:block !important;
- margin-top:2px;
-}
-main.main > .kural-card .kural-meaning{
- grid-column:auto !important;
- width:100%;
- margin:4px 0 7px !important;
-}
-main.main > .kural-card .kural-credit{
- align-self:flex-end;
-}
