@@ -1028,6 +1028,7 @@ body{padding-bottom:0!important}
 @media(pointer:coarse){:is(.btn,.hdr-update,.ft-action,.na-submit,.nav-toggle,.na-time){min-height:44px;}}
 @media(prefers-reduced-motion:reduce){:is(.btn,.hdr-update,.btn-link,.quick-card,.online-card,.contact-item,.ft-action,.ft-read,.nav-toggle,.na-office,.na-time,.na-submit,.ft-close,.na-close){transition:none!important;transform:none!important;}}
 </style>
+<style id="founder-desktop-only">@media (max-width:767px), (hover:none) and (pointer:coarse){#founder-toast{display:none!important;animation:none!important;}}</style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- ========== 1. STICKY HEADER ========== -->
@@ -1726,7 +1727,7 @@ body{padding-bottom:0!important}
 <p class="ft-mobile-summary">Your trust is at the heart of everything we do.</p><button type="button" class="ft-read" aria-expanded="false" aria-controls="ft-full-message">Read message →</button><div class="ft-body" id="ft-full-message"><p class="ft-greeting">Dear Valued Customer,</p><p class="ft-message">Your trust is at the heart of everything we do. At Neelesh Agencies &amp; Neelesh Digital Seva, we are committed to making financial and digital services simpler, with transparent guidance and genuine care. Thank you for choosing us.</p><div class="ft-sign"><span aria-hidden="true" class="ft-monogram">GS</span><div><strong>Gurusharan S.</strong><small>Founder &amp; CEO · B.A. | CSC | VLE</small></div></div><a class="ft-action" href="#services">Discover our services →</a></div><div aria-hidden="true" class="ft-progress"><span></span></div>
 </aside>
 <script>
-(function(){const toast=document.getElementById('founder-toast');let timer;function close(){clearTimeout(timer);toast.hidden=true;}function show(){toast.hidden=false;timer=setTimeout(close,20000);}toast.querySelector('.ft-close').addEventListener('click',close);toast.querySelector('.ft-action').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toast.hidden)close();});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',()=>setTimeout(show,4500),{once:true});}else{setTimeout(show,4500);}})();
+(function(){const toast=document.getElementById('founder-toast');let timer;function close(){clearTimeout(timer);toast.hidden=true;}const mobile=window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');mobile.addEventListener('change',e=>{if(e.matches)close();});function show(){if(mobile.matches)return;toast.hidden=false;timer=setTimeout(close,20000);}toast.querySelector('.ft-close').addEventListener('click',close);toast.querySelector('.ft-action').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toast.hidden)close();});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',()=>setTimeout(show,4500),{once:true});}else{setTimeout(show,4500);}})();
 </script>
 <!-- ========== SMART APPOINTMENT BOOKING (YELLOW FLOATING BUTTON) ========== -->
 <style>
