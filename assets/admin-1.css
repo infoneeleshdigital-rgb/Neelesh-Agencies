@@ -1,4 +1,0 @@
-
-#contentEditor:empty:before{content:attr(data-placeholder);color:#9aa0a6;pointer-events:none}
-#contentEditor:focus{outline:1px solid #1a73e8;outline-offset:1px}
-#contentEditor img{max-width:100%;height:auto}
