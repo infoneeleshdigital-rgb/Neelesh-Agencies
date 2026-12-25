@@ -520,6 +520,16 @@ main.main > .kural-card .kural-credit{align-self:flex-end}
 @media(max-width:980px){#posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#posts{grid-template-columns:1fr;gap:14px}#posts .post-body{padding:16px;gap:10px}#posts .post h3,#posts .summary{min-height:0}#posts .card-bottom{margin-top:8px}.modal{padding:8px}.modal-box{border-radius:16px}.modal-top{padding:8px 12px}.modal-content{padding:16px 16px 24px}.modal-content h2{font-size:21px;line-height:1.6}.fullcontent{font-size:14px;line-height:1.95}.modal-content > img{margin-bottom:18px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="compact-ui-final">
+body,body *:not(svg):not(svg *){font-family:"DM Sans","Noto Serif Tamil",serif!important}
+.kural-verse,.kural-meaning,.kural-title,.fullcontent,.fullcontent *,.modal-content h2,#posts .post h3,#posts .summary,.ticker-track{font-family:"DM Sans","Noto Serif Tamil",serif!important;letter-spacing:normal!important}
+.announcement-strip{min-height:36px;height:36px;margin:10px 0 16px;border-radius:12px;gap:0}
+.ticker-label{flex:0 0 38px;width:38px;padding:0;justify-content:center;background:transparent;color:#98702e;border-right:1px solid #e9e1d8}
+.ticker-window{padding:0 10px}.ticker-track{font-size:12px;gap:26px}.ticker-item:before{margin-right:8px}
+.modal-box{position:relative;overflow:clip}.modal-top{position:absolute;top:0;right:0;left:auto;width:auto;background:transparent;border:0;padding:10px;z-index:3;box-shadow:none;pointer-events:none}.modal-top .close{pointer-events:auto;background:#fff;width:34px;height:34px}.modal-content{padding-top:44px}
+@media(max-width:640px){.announcement-strip{height:34px;min-height:34px;margin:8px 0 14px}.ticker-label{flex-basis:34px;width:34px}.ticker-track{font-size:11px}.modal-content{padding-top:44px}.modal-top{padding:8px}}
+</style>
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
@@ -555,7 +565,7 @@ main.main > .kural-card .kural-credit{align-self:flex-end}
    </div>
   </aside>
  <section class="announcement-strip" aria-label="Latest announcements">
-  <div class="ticker-label"><span class="ticker-pulse"></span> ANNOUNCEMENTS</div>
+  <div class="ticker-label" title="Announcements" aria-label="Announcements"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
   <div class="ticker-window"><div id="announcementTicker" class="ticker-track"><span>Loading latest announcements...</span></div></div>
  </section>
  <div class="section-head">
