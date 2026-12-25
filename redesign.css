@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Neelesh Agencies — inner-page redesign
+   Matches the design language of index.html (navy, gold, Poppins/Inter).
+   Every rule is scoped under .ng-page so existing scripts and layouts keep working.
+   ========================================================================== */
+
+.ng-page{
+  --navy:#131d39; --navy2:#1d2c55; --navy3:#0c1428;
+  --gold:#f8c42e; --gold2:#e6a900; --gold-soft:#fff6d6; --gold-line:#f5e3a3;
+  --ink:#131d39; --body:#55607a; --muted:#737b92; --line:#e2e7ef; --bg:#f5f7fb; --white:#fff;
+  /* legacy variables used by the calculator and updates pages */
+  --primary:#131d39; --primary-dark:#0c1428; --accent:#e6a900;
+  --red:#1d2c55; --red2:#2b3f74; --red-dark:#0c1428; --gold:#f8c42e; --ink:#131d39; --muted:#737b92;
+  background:var(--bg); color:var(--body);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.ng-page h1,.ng-page h2,.ng-page h3,.ng-page h4{font-family:Poppins,Inter,sans-serif;color:var(--ink)}
+.ng-page a:focus-visible,.ng-page button:focus-visible,.ng-page input:focus-visible,.ng-page select:focus-visible,.ng-page textarea:focus-visible{
+  outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* accessibility: skip link */
+.ng-page .ng-skip{position:absolute;left:12px;top:-100px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:12px;font-weight:700;z-index:10000;text-decoration:none}
+.ng-page .ng-skip:focus{top:10px}
+
+/* ---------- header (template pages) ---------- */
+.ng-page .site-header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(19,29,57,.07)}
+.ng-page .primary-nav a{color:#3a4560;font-weight:600;padding:8px 11px;border-radius:10px;transition:background .2s,color .2s}
+.ng-page .primary-nav a:hover{color:var(--navy);background:var(--gold-soft)}
+.ng-page .primary-nav a[aria-current="page"]{color:var(--navy);background:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
+.ng-page .hdr-update{background:linear-gradient(155deg,#fff0a6,#f8c42e 48%,#e6a900);color:var(--navy)!important;box-shadow:0 8px 20px rgba(230,169,0,.28);font-weight:700}
+.ng-page .hdr-update:hover{filter:brightness(1.05);box-shadow:0 10px 24px rgba(230,169,0,.36)}
+.ng-page .nav-toggle{background:var(--gold-soft)}
+@media (max-width:850px){
+  .ng-page .primary-nav.open{background:#fff;box-shadow:0 18px 40px rgba(19,29,57,.12);border-bottom:1px solid var(--line)}
+  .ng-page .primary-nav.open a{padding:14px 18px;border-radius:0;border-bottom:1px solid #f0f2f7}
+}
+
+/* ---------- hero (template pages) ---------- */
+.ng-page .hero{
+  background:radial-gradient(circle at 85% 18%,rgba(248,196,46,.22),transparent 42%),linear-gradient(135deg,#131d39 0%,#1d2c55 100%)!important;
+  border:0!important;padding:64px 24px 104px!important;position:relative;overflow:hidden;isolation:isolate}
+.ng-page .hero::after{content:"";position:absolute;right:-120px;bottom:-200px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(248,196,46,.20),transparent 65%);z-index:-1;pointer-events:none}
+.ng-page .hero-inner{max-width:1130px}
+.ng-page .hero h1{color:#fff;font-size:clamp(32px,4.8vw,54px);letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.ng-page .hero p{color:#c9d2e8;font-size:16px;max-width:640px}
+.ng-page .eyebrow{background:rgba(248,196,46,.14);color:#ffd96a;border:1px solid rgba(248,196,46,.36);letter-spacing:1.4px}
+.ng-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#b8c3dc;margin-bottom:16px}
+.ng-crumbs a{color:#ffd96a;font-weight:600}
+.ng-crumbs a:hover{text-decoration:underline}
+
+/* ---------- content card (template pages) ---------- */
+.ng-page .hero + .wrap{margin-top:-56px}
+.ng-page .content{position:relative;overflow:hidden;border:0;border-radius:24px;padding:clamp(26px,4.5vw,52px);
+  box-shadow:0 24px 60px rgba(19,29,57,.12)}
+.ng-page .content::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#f8c42e,#e6a900)}
+.ng-page .content h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.3px;margin-bottom:14px}
+.ng-page .content h3{color:var(--navy2);font-size:17px;margin:26px 0 8px}
+.ng-page .content p{color:#4f5a72}
+.ng-page .content ul{color:#4f5a72}
+.ng-page .content li::marker{color:var(--gold2)}
+.ng-page .meta{background:var(--gold-soft);border-color:var(--gold-line);border-radius:999px;padding:8px 16px}
+.ng-page .meta b{color:#8a6500}
+.ng-page .info-grid{gap:18px}
+.ng-page .info-card{border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.ng-page .info-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(19,29,57,.10)}
+.ng-page .info-card .symbol{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--gold-soft);font-size:24px;margin-bottom:12px}
+.ng-page .info-card h3{margin-top:0}
+.ng-page .callout{background:var(--gold-soft);border:1px solid var(--gold-line);border-left:4px solid var(--gold2);border-radius:14px;color:#4f5a72}
+
+/* ---------- footer (shared) ---------- */
+.ng-page .main-footer{background:linear-gradient(180deg,#131d39 0%,#0c1428 100%)!important;color:#fff;margin-top:0}
+.ng-page .main-footer h2{color:#fff}
+.ng-page .main-footer h3{color:var(--gold)!important}
+.ng-page .main-footer h4{color:#fff}
+.ng-page .main-footer p{color:#b8c3dc}
+.ng-page .main-footer a{color:#ffe08a!important}
+.ng-page .main-footer a:hover{color:#fff!important}
+.ng-page .footer-office{border-left-color:var(--gold)!important}
+.ng-page .footer-policy-links a{color:#d6deef!important}
+.ng-page .footer-policy-links a span{color:var(--gold)!important}
+.ng-page .footer-bottom{border-top-color:rgba(255,255,255,.12)!important}
+.ng-page .footer-bottom p{color:#9aa6c4}
+
+/* ---------- calculator + RD details + updates (shared treatment) ---------- */
+.ng-page .panel,.ng-page .card,.ng-page .quote,.ng-page #quote,.ng-page .post-card,.ng-page .grid > *{
+  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(19,29,57,.07)}
+.ng-page .primary,.ng-page .btn-primary,.ng-page button.primary{
+  background:linear-gradient(155deg,#fff0a6,#f8c42e 48%,#e6a900);color:var(--navy);font-weight:700;border:0;border-radius:14px;
+  box-shadow:0 10px 24px rgba(230,169,0,.28);transition:filter .2s,transform .2s;cursor:pointer}
+.ng-page .primary:hover,.ng-page button.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.ng-page .secondary,.ng-page button.secondary{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:14px;font-weight:700}
+.ng-page input,.ng-page select,.ng-page textarea{border-radius:12px;border:1.5px solid #d6dce8;background:#fff;color:var(--ink)}
+.ng-page input:focus,.ng-page select:focus,.ng-page textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(248,196,46,.25);outline:none}
+.ng-page .quote-table th{background:var(--navy);color:#fff}
+.ng-page .quote-table td{border-color:var(--line)}
+.ng-page .home-btn,.ng-page .back,.ng-page .nav-link{color:var(--navy);font-weight:700;border-radius:12px}
+.ng-page a.home-btn{background:var(--gold-soft)!important;color:var(--navy)!important;border:1.5px solid var(--gold-line);box-shadow:none!important}
+.ng-page a.home-btn:hover{background:#ffeeb0!important}
+.ng-page .home-btn:hover,.ng-page .back:hover,.ng-page .nav-link:hover{background:var(--gold-soft)}
+
+/* updates page */
+.ng-page .topbar,.ng-page header.top,.ng-page header.brand,.ng-page nav.topbar{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(19,29,57,.06)}
+.ng-page .filter{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.ng-page .filter.active,.ng-page .filter[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ng-page .announcement-strip{background:linear-gradient(135deg,#131d39,#1d2c55);color:#fff;border-radius:20px}
+.ng-page .announcement-strip h2{color:#fff}
+
+/* ---------- motion respect ---------- */
+@media (prefers-reduced-motion:reduce){
+  .ng-page *,.ng-page *::before,.ng-page *::after{transition:none!important;animation:none!important}
+}
+@media (max-width:600px){
+  .ng-page .hero{padding:40px 18px 76px!important}
+  .ng-page .hero + .wrap{margin-top:-36px}
+  .ng-page .content{border-radius:18px}
+}
+
+.ng-page header.top .brand{color:var(--navy)}
+.ng-page .nav-link.home,.ng-page a.nav-link{background:var(--gold-soft)!important;color:var(--navy)!important;border:1.5px solid var(--gold-line);box-shadow:none!important}
+.ng-page .mark{background:linear-gradient(145deg,#1d2c55,#131d39)!important;color:#ffd96a!important;box-shadow:inset 0 2px 2px #ffffff30,0 14px 30px rgba(19,29,57,.25)!important;border:1px solid rgba(248,196,46,.5)!important}
+.ng-page .card::before{background:linear-gradient(90deg,#f8c42e,#e6a900)!important}
