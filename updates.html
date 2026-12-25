@@ -11,9 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Customer Updates | Neelesh Agencies">
 <meta property="og:description" content="Latest services, announcements, events and useful articles from Neelesh Agencies.">
-<meta property="og:url" content="https://www.neeleshagencies.in/">
+<meta property="og:url" content="https://www.neeleshagencies.in/updates">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.neeleshagencies.in/">
+<link rel="canonical" href="https://www.neeleshagencies.in/updates">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -529,6 +529,16 @@ body,body *:not(svg):not(svg *){font-family:"DM Sans","Noto Serif Tamil",serif!i
 .ticker-window{padding:0 10px}.ticker-track{font-size:12px;gap:26px}.ticker-item:before{margin-right:8px}
 .modal-box{position:relative;overflow:clip}.modal-top{position:absolute;top:0;right:0;left:auto;width:auto;background:transparent;border:0;padding:10px;z-index:3;box-shadow:none;pointer-events:none}.modal-top .close{pointer-events:auto;background:#fff;width:34px;height:34px}.modal-content{padding-top:44px}
 @media(max-width:640px){.announcement-strip{height:34px;min-height:34px;margin:8px 0 14px}.ticker-label{flex-basis:34px;width:34px}.ticker-track{font-size:11px}.modal-content{padding-top:44px}.modal-top{padding:8px}}
+
+/* Individual post sharing */
+.post-share-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid #eee7eb}
+.post-share-bar button{border:1px solid #eadde1;background:#fff;border-radius:999px;padding:10px 13px;font-size:12px;font-weight:700;color:#7e1b2d}
+.post-share-bar button:hover{background:#fff4f6;border-color:#d9aab4}
+.post-share-bar .share-whatsapp{background:#eaf8ef;color:#137a3b;border-color:#ccebd7}
+.post-share-bar .share-facebook{background:#edf3ff;color:#185abc;border-color:#d5e2ff}
+.share-status{width:100%;font-size:11px;color:#647064;min-height:15px}
+@media(max-width:560px){.post-share-bar{gap:7px}.post-share-bar button{flex:1 1 calc(50% - 7px);padding:11px 8px}}
+
 </style>
 </head>
 <body>
@@ -745,9 +755,31 @@ function openPost(p){
  if(p.imageUrl){const img=document.createElement("img");img.src=p.imageUrl;img.alt=p.title||"";img.onerror=()=>img.remove();box.append(img);}
  const content=document.createElement("div");content.className="fullcontent";
  if(p.contentHtml)content.append(safeRichHtml(p.contentHtml));else content.textContent=p.content||p.summary||"";
- box.append(content);$("modal").style.display="block";document.body.style.overflow="hidden";
+ box.append(content);
+ const shareBar=document.createElement("div");shareBar.className="post-share-bar";
+ const postUrl=new URL(window.location.href);postUrl.search="";postUrl.hash="";
+ postUrl.searchParams.set("post",p.id);
+ const shareUrl=postUrl.href;
+ const shareText=(p.title||"Neelesh Agencies Update")+" - "+shareUrl;
+ const status=document.createElement("div");status.className="share-status";status.setAttribute("aria-live","polite");
+ const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.textContent="Copy Post Link";
+ copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl);status.textContent="Post link copied successfully.";}catch(err){status.textContent="Copy unavailable. Please copy this link: "+shareUrl;}};
+ const waBtn=document.createElement("button");waBtn.type="button";waBtn.className="share-whatsapp";waBtn.textContent="WhatsApp";
+ waBtn.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener,noreferrer");
+ const fbBtn=document.createElement("button");fbBtn.type="button";fbBtn.className="share-facebook";fbBtn.textContent="Facebook";
+ fbBtn.onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl),"_blank","noopener,noreferrer");
+ const moreBtn=document.createElement("button");moreBtn.type="button";moreBtn.textContent="More";
+ moreBtn.onclick=async()=>{if(navigator.share){try{await navigator.share({title:p.title||"Neelesh Agencies Update",text:p.summary||"",url:shareUrl});}catch(err){if(err.name!=="AbortError")status.textContent="Sharing could not be opened.";}}else{status.textContent="Use Copy Post Link, WhatsApp or Facebook to share this post."; }};
+ shareBar.append(copyBtn,waBtn,fbBtn,moreBtn,status);box.append(shareBar);
+ document.title=(p.title||"Update")+" | Neelesh Agencies";
+ $("modal").style.display="block";document.body.style.overflow="hidden";
 }
-function closeModal(){$("modal").style.display="none";document.body.style.overflow="";}
+function closeModal(){
+ $("modal").style.display="none";document.body.style.overflow="";
+ document.title="Customer Updates | Neelesh Agencies";
+ const cleanUrl=new URL(window.location.href);cleanUrl.searchParams.delete("post");
+ history.replaceState({}, "", cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+}
 $("close").onclick=closeModal;$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeType=b.dataset.type;render();}));
@@ -758,6 +790,11 @@ try{
  allPosts=allPosts.filter(p=>p.type!=="daily-kural"&&p.id!=="daily-thirukkural");
  allPosts.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
  renderTicker();render();
+ const requestedPostId=new URLSearchParams(window.location.search).get("post");
+ if(requestedPostId){
+  const requestedPost=allPosts.find(p=>p.id===requestedPostId);
+  if(requestedPost)openPost(requestedPost);
+ }
 }catch(err){
  console.error("Customer updates load failed:",err);
  $("resultCount").textContent="Updates unavailable";
