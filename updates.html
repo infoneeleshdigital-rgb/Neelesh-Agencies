@@ -757,7 +757,7 @@ function openPost(p){
  if(p.contentHtml)content.append(safeRichHtml(p.contentHtml));else content.textContent=p.content||p.summary||"";
  box.append(content);
  const shareBar=document.createElement("div");shareBar.className="post-share-bar";
- const shareUrl=window.location.origin+"/share/"+encodeURIComponent(p.id);
+ const shareUrl=window.location.origin+"/api/share?id="+encodeURIComponent(p.id);
  const shareText=(p.title||"Neelesh Agencies Update")+" - "+shareUrl;
  const status=document.createElement("div");status.className="share-status";status.setAttribute("aria-live","polite");
  const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.textContent="Copy Post Link";
